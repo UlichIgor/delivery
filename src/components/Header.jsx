@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import {
   Button,
@@ -14,7 +14,7 @@ import Image from "react-bootstrap/Image";
 import { FaShoppingCart } from "react-icons/fa";
 
 import Order from "./Order";
-import { createOrder, isSupabaseConfigured } from "../lib/supabase";
+import { createOrder, getRestaurantSettings, isSupabaseConfigured } from "../lib/supabase";
 import formatPrice from "../lib/formatPrice";
 
 function getPositionLabel(count) {
@@ -36,7 +36,7 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "", notes: "" });
   const [checkoutError, setCheckoutError] = useState("");
   const [checkoutSaving, setCheckoutSaving] = useState(false);
-  const [orderCreated, setOrderCreated] = useState(null);
+  const [orderCreated, setOrderCreated] = useState(null);\n  const [restaurantSettings, setRestaurantSettings] = useState({ phone: "+380688744734", delivery_fee: 0, minimum_order: 0 });\n\n  useEffect(() => {\n    getRestaurantSettings().then((settings) => { if (settings) setRestaurantSettings(settings); }).catch((error) => console.error("Не вдалося завантажити налаштування ресторану:", error));\n  }, []);
 
   const cartItemCount = orders.reduce(
     (count, item) => count + Number(item.amount),
@@ -48,7 +48,7 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
     0
   );
 
-  const handleDeleteOrder = (id) => {
+  const deliveryFee = Number(restaurantSettings.delivery_fee || 0);\n  const minimumOrder = Number(restaurantSettings.minimum_order || 0);\n  const handleDeleteOrder = (id) => {
     if (orders.length === 1) setCartClosing(true);
     onDelete(id);
   };
@@ -82,7 +82,7 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
     <div className="ResultPanel">
       <div className="ResultPanel__total">
         <span>Разом</span>
-        <strong className="value">{formatPrice(result)}</strong>
+        <strong className="value">{formatPrice(result + deliveryFee)}</strong>\n        <small>Страви: {formatPrice(result)} · Доставка: {formatPrice(deliveryFee)}</small>
       </div>
       <Button
         className="lightBtn"
@@ -177,7 +177,7 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
         <Modal.Body>
           <p>
             У кошику {orders.length} {getPositionLabel(orders.length)} на суму{" "}
-            {formatPrice(result)}.
+            {formatPrice(result)}. Вартість доставки: {formatPrice(deliveryFee)}. До сплати: {formatPrice(result + deliveryFee)}.
           </p>
           <Form onSubmit={submitCheckout}>
             <Form.Group className="mb-3">
@@ -224,8 +224,8 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
                 onChange={(event) => setCustomer({ ...customer, notes: event.target.value })}
               />
             </Form.Group>
-            {checkoutError && <div className="alert alert-danger" role="alert">{checkoutError}</div>}
-            <Button type="submit" variant="dark" disabled={checkoutSaving || !isSupabaseConfigured}>{checkoutSaving ? "Зберігаємо..." : "Підтвердити замовлення"}</Button>
+            {minimumOrder > 0 && result < minimumOrder && <div className="alert alert-warning" role="status">Мінімальна сума страв для замовлення — {formatPrice(minimumOrder)}.</div>}\n            {checkoutError && <div className="alert alert-danger" role="alert">{checkoutError}</div>}
+            <Button type="submit" variant="dark" disabled={checkoutSaving || !isSupabaseConfigured || result < minimumOrder}>{checkoutSaving ? "Зберігаємо..." : "Підтвердити замовлення"}</Button>
             {!isSupabaseConfigured && <p className="text-muted small mt-2 mb-0">Потрібно додати ключі Supabase та виконати SQL-скрипт налаштування бази.</p>}
           </Form>
         </Modal.Body>
