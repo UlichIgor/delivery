@@ -89,3 +89,15 @@ export async function deleteAdminOrder(orderId) {
   const { error } = await supabase.from("orders").delete().eq("id", orderId);
   if (error) throw error;
 }
+
+
+export async function getRestaurantSettings() {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("restaurant_settings")
+    .select("restaurant_name,city,phone,opening_hours,delivery_fee,minimum_order,delivery_radius_km,delivery_note")
+    .eq("id", 1)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
