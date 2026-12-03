@@ -7,13 +7,26 @@
   .admin-eyebrow { color: #b58a4b; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
   .admin-stat .card-body { display: flex; flex-direction: column; gap: 8px; }
   .admin-stat span { color: #666; font-size: 13px; }
-  .admin-stat strong { color: #171717; font-size: 30px; }
-  .admin-orders-card .card-header { background: #f4f1eb; }
+  .admin-stat strong { color: #171717; font-size: clamp(20px, 2vw, 30px); overflow-wrap: anywhere; }
+  .admin-orders-card .card-header { background: #f4f1eb; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .admin-orders-table { min-width: 900px; font-size: 13px; }
   .admin-orders-table th { white-space: nowrap; background: #f8f6f2; }
   .admin-orders-table td { vertical-align: middle; }
   .admin-item-list { min-width: 180px; padding-left: 18px; margin: 0; }
   .admin-item-list li { margin-bottom: 4px; }
   .admin-item-list span { color: #666; white-space: nowrap; }
+  .admin-tabs { gap: 8px; }
+  .admin-tabs .nav-link { color: #eee; border: 1px solid #555; }
+  .admin-tabs .nav-link.active { background: #b58a4b; border-color: #b58a4b; color: #111; }
+  .admin-notifications { max-height: 360px; overflow-y: auto; }
+  .admin-notification, .admin-review { border: 1px solid #e2ded7; border-radius: 10px; padding: 12px; margin-bottom: 10px; color: #222; }
+  .admin-notification { display: flex; flex-direction: column; gap: 4px; }
+  .admin-notification span { color: #666; font-size: 13px; }
+  .admin-review p { color: #333; }
   a { color: #9b6b2f; }
+  @media (max-width: 575px) {
+    .admin-orders-card .card-header { align-items: flex-start; flex-direction: column; }
+    .admin-orders-card .card-header > div { width: 100%; }
+    .admin-orders-card .card-header input, .admin-orders-card .card-header select { min-width: 0; flex: 1; }
+  }
 }
