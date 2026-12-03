@@ -12,8 +12,7 @@ const CATEGORIES = [{ value: "sets", label: "Сети" }, { value: "rolls", labe
 export default function Admin() {
   const [session, setSession] = useState(null);
   const [checked, setChecked] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email] = useState("ulichigor55@gmail.com");
   const [tab, setTab] = useState("dashboard");
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
@@ -100,10 +99,22 @@ export default function Admin() {
   }, [isAdmin, loadOrders]);
 
   const login = async (event) => {
-    event.preventDefault(); setLoading(true); setError("");
-    const { error: e } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (e) setError(e.message);
-    setPassword(""); setLoading(false);
+    event.preventDefault(); setLoading(true); setError(""); setNotice("");
+    try {
+      const { error: e } = await supabase.auth.signInWithOtp({
+        email,
+        options: {
+          shouldCreateUser: false,
+          emailRedirectTo: `${window.location.origin}${window.location.pathname}#/admin`,
+        },
+      });
+      if (e) throw e;
+      setNotice("Посилання для входу надіслано на " + email + ". Відкрийте лист і перейдіть за посиланням.");
+    } catch (e) {
+      setError(e.message || "Не вдалося надіслати посилання для входу.");
+    } finally {
+      setLoading(false);
+    }
   };
   const logout = async () => { const { error: e } = await supabase.auth.signOut(); if (e) setError(e.message); };
   const changeStatus = async (id, status) => {
@@ -181,7 +192,7 @@ export default function Admin() {
 
   if (!checked) return <Container className="admin-page py-5 text-center"><Spinner animation="border" /><p>Перевіряємо авторизацію…</p></Container>;
   if (!supabase) return <Container className="admin-page py-5"><Alert variant="danger">Supabase не налаштовано. Перевірте змінні середовища.</Alert></Container>;
-  if (!session) return <Container className="admin-page py-5"><Row className="justify-content-center"><Col xs={12} md={7} lg={5}><Card className="admin-login-card"><Card.Body className="p-4 p-md-5"><p className="admin-eyebrow">FEAST SUSHI</p><h1 className="h2">Панель адміністратора</h1><p className="text-muted mb-4">Увійдіть до робочого простору ресторану.</p>{error && <Alert variant="danger">{error}</Alert>}<Form onSubmit={login}><Form.Group className="mb-3"><Form.Label>Email</Form.Label><Form.Control type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Form.Group><Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Form.Group><Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Входимо…" : "Увійти"}</Button></Form></Card.Body></Card></Col></Row></Container>;
+  if (!session) return <Container className="admin-page py-5"><Row className="justify-content-center"><Col xs={12} md={7} lg={5}><Card className="admin-login-card"><Card.Body className="p-4 p-md-5"><p className="admin-eyebrow">FEAST SUSHI</p><h1 className="h2">Панель адміністратора</h1><p className="text-muted mb-4">Увійдіть до робочого простору ресторану.</p>{error && <Alert variant="danger">{error}</Alert>}<Form onSubmit={login}><Form.Group className="mb-4"><Form.Label>Адміністратор</Form.Label><Form.Control type="email" value={email} readOnly disabled /></Form.Group><Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Надсилаємо…" : "Надіслати посилання для входу"}</Button><p className="small text-muted mt-3 mb-0">Пароль не потрібен. Одноразове посилання прийде на пошту адміністратора.</p></Form></Card.Body></Card></Col></Row></Container>;
   if (!isAdmin) return <Container className="admin-page py-5"><Alert variant="warning">У цього облікового запису немає прав адміністратора.</Alert><Button variant="outline-light" onClick={logout}>Вийти</Button></Container>;
 
   return <Container fluid className="admin-page py-4 py-md-5">
