@@ -5,10 +5,10 @@ create table if not exists public.restaurant_settings (
   restaurant_name text not null default 'Feast Sushi',
   city text not null default 'Чернігів',
   phone text not null default '+380688744734',
-  opening_hours jsonb not null default '{"monday":"10:00-22:00","tuesday":"10:00-22:00","wednesday":"10:00-22:00","thursday":"10:00-22:00","friday":"10:00-23:00","saturday":"10:00-23:00","sunday":"10:00-22:00"}'::jsonb,
+  opening_hours jsonb not null default '{}'::jsonb,
   delivery_fee numeric(10,2) not null default 0 check (delivery_fee >= 0),
   minimum_order numeric(10,2) not null default 0 check (minimum_order >= 0),
-  delivery_radius_km numeric(6,2) not null default 10 check (delivery_radius_km >= 0),
+  delivery_radius_km numeric(6,2) not null default 0 check (delivery_radius_km >= 0),
   delivery_note text not null default '',
   updated_at timestamptz not null default now()
 );
