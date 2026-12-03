@@ -29,9 +29,13 @@ export default function Account() {
       setSession(data.session);
       setChecked(true);
     });
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => {
+    const { data } = supabase.auth.onAuthStateChange((event, next) => {
       setSession(next);
       setError("");
+      if (event === "PASSWORD_RECOVERY") {
+        setMode("reset");
+        setNotice("Посилання підтверджено. Створіть новий пароль.");
+      }
     });
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
@@ -68,6 +72,47 @@ export default function Account() {
     finally { setLoading(false); }
   };
 
+  const requestPasswordReset = async () => {
+    setError(""); setNotice("");
+    if (!email.trim()) {
+      setError("Введіть email, на який зареєстровано обліковий запис.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}${window.location.pathname}`,
+      });
+      if (resetError) throw resetError;
+      setNotice("Якщо обліковий запис із цією адресою існує, лист для відновлення пароля надіслано. Перевірте пошту та папку «Спам».");
+    } catch (e) {
+      setError(e.message || "Не вдалося надіслати лист для відновлення пароля.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const saveNewPassword = async (event) => {
+    event.preventDefault();
+    setError(""); setNotice("");
+    if (password.length < 8) {
+      setError("Новий пароль має містити щонайменше 8 символів.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password });
+      if (updateError) throw updateError;
+      setPassword("");
+      setMode("login");
+      setNotice("Пароль успішно змінено. Ви вже увійшли до кабінету покупця.");
+    } catch (e) {
+      setError(e.message || "Не вдалося змінити пароль. Запросіть нове посилання для відновлення.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const logout = async () => {
     const { error: logoutError } = await supabase.auth.signOut();
     if (logoutError) setError(logoutError.message);
@@ -76,6 +121,27 @@ export default function Account() {
 
   if (!checked) return <Container className="py-5 text-center"><Spinner animation="border" /><p>Завантаження…</p></Container>;
   if (!supabase) return <Container className="py-5"><Alert variant="danger">Supabase не налаштовано.</Alert></Container>;
+
+  if (mode === "reset") return (
+    <Container className="py-5">
+      <Row className="justify-content-center"><Col xs={12} md={7} lg={5}>
+        <Card><Card.Body className="p-4 p-md-5">
+          <h1 className="h2 mb-2">Новий пароль</h1>
+          <p className="text-muted">Введіть новий пароль для свого облікового запису Feast Sushi.</p>
+          {error && <Alert variant="danger">{error}</Alert>}
+          {notice && <Alert variant="success">{notice}</Alert>}
+          <Form onSubmit={saveNewPassword}>
+            <Form.Group className="mb-4">
+              <Form.Label>Новий пароль</Form.Label>
+              <Form.Control type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
+              <Form.Text muted>Щонайменше 8 символів.</Form.Text>
+            </Form.Group>
+            <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зберігаємо…" : "Зберегти новий пароль"}</Button>
+          </Form>
+        </Card.Body></Card>
+      </Col></Row>
+    </Container>
+  );
 
   if (!session) return (
     <Container className="py-5">
@@ -95,6 +161,9 @@ export default function Account() {
             <Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} /></Form.Group>
             <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зачекайте…" : mode === "signup" ? "Створити акаунт" : "Увійти"}</Button>
           </Form>
+          {mode === "login" && <div className="text-center mt-3">
+            <Button variant="link" className="p-0 text-dark" onClick={requestPasswordReset} disabled={loading}>Забули пароль?</Button>
+          </div>}
           <p className="small text-muted mt-3 mb-0">Можна оформлювати замовлення і без реєстрації — кошик та гостьове оформлення залишаються доступними.</p>
         </Card.Body></Card>
       </Col></Row>
