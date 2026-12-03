@@ -18,7 +18,7 @@ export default function Admin() {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
   const [customers, setCustomers] = useState([]);
-  const [restaurantSettings, setRestaurantSettings] = useState({ restaurant_name: "Feast Sushi", city: "Чернігів", phone: "+380688744734", opening_hours: { monday: "10:00-22:00", tuesday: "10:00-22:00", wednesday: "10:00-22:00", thursday: "10:00-22:00", friday: "10:00-23:00", saturday: "10:00-23:00", sunday: "10:00-22:00" }, delivery_fee: "0", minimum_order: "0", delivery_radius_km: "10", delivery_note: "" });
+  const [restaurantSettings, setRestaurantSettings] = useState({ restaurant_name: "Feast Sushi", city: "Чернігів", phone: "+380688744734", opening_hours: {}, delivery_fee: "0", minimum_order: "0", delivery_radius_km: "0", delivery_note: "" });
   const [editingCustomer, setEditingCustomer] = useState(null);
   const [customerForm, setCustomerForm] = useState({ name: "", phone: "" });
   const [reviews, setReviews] = useState([]);
