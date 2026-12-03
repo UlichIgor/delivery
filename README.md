@@ -75,3 +75,12 @@ npx cap open ios
 ```
 
 Android-збірка потребує Android Studio та Android SDK. Для iOS потрібні macOS, Xcode та Apple Developer account для публікації. Нативні каталоги створюються Capacitor CLI після встановлення пакетів; цей репозиторій поки містить конфігурацію та інструкцію, а не готові підписані APK/IPA. Після кожної зміни вебзастосунку повторюйте `npm run build` і `npx cap sync`.
+
+
+### Збірки мобільних застосунків через GitHub Actions
+
+У репозиторії є ручний workflow `.github/workflows/mobile-build.yml`. Відкрийте GitHub → Actions → **Build Feast Sushi mobile apps** → **Run workflow**. Після завершення завантажте артефакти:
+- `Feast-Sushi-Android-debug` — тестовий APK для Android;
+- `Feast-Sushi-iOS-simulator` — непідписаний застосунок для iOS Simulator.
+
+Це тестові збірки. Для встановлення iOS на реальні iPhone та публікації в App Store потрібні Apple Developer signing certificates, provisioning profiles і налаштований release workflow. Android release APK/AAB також потребує підписання власним keystore. Не зберігайте keystore, сертифікати або паролі в репозиторії.
