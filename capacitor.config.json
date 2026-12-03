@@ -1,0 +1,11 @@
+{
+  "appId": "com.feastsushi.delivery",
+  "appName": "Feast Sushi",
+  "webDir": "build",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
