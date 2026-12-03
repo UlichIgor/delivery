@@ -163,8 +163,8 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
               <NavLink href="#/blog">Залишити відгук</NavLink>
               <NavLink href="#/contact">Контакти</NavLink>
               <NavLink href="#/account">Мій кабінет</NavLink>
-              <NavLink href="tel:+380688744734" className="Phone">
-                +38 (068) 874-47-34
+              <NavLink href={"tel:" + restaurantSettings.phone} className="Phone">
+                {restaurantSettings.phone}
               </NavLink>
             </Nav>
           </Navbar.Collapse>
