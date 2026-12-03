@@ -1,6 +1,6 @@
 // eslint-disable-next-line no-unused-vars
 import React, { useState } from "react";
-import { Container, Row, Col, Form, Button, Card } from "react-bootstrap";
+import { useEffect } from "react";\nimport { Container, Row, Col, Form, Button, Card } from "react-bootstrap";\nimport { getRestaurantSettings } from "../lib/supabase";
 import { FaPhoneAlt, FaWhatsapp, FaMapMarkerAlt, FaClock, FaInstagram, FaPaperPlane } from "react-icons/fa";
 
 const MANAGER_PHONE = "380688744734";
@@ -19,7 +19,7 @@ export default function Contact() {
       "Тема: " + form.topic,
       "Повідомлення: " + form.message
     ].join("\n");
-    window.open("https://wa.me/" + MANAGER_PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    window.open("https://wa.me/" + managerPhone + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -43,7 +43,7 @@ export default function Contact() {
                   <div className="text-danger fs-4"><FaPhoneAlt /></div>
                   <div>
                     <div className="fw-semibold">Телефон для замовлень</div>
-                    <a className="text-decoration-none" href="tel:+380688744734">+38 (068) 874-47-34</a>
+                    <a className="text-decoration-none" href={"tel:" + settings.phone}>{settings.phone</a>
                     <div className="small text-muted">Зателефонуйте менеджеру</div>
                   </div>
                 </div>
@@ -51,7 +51,7 @@ export default function Contact() {
                   <div className="text-success fs-4"><FaWhatsapp /></div>
                   <div>
                     <div className="fw-semibold">WhatsApp</div>
-                    <a className="text-decoration-none" href={"https://wa.me/" + MANAGER_PHONE} target="_blank" rel="noreferrer">Написати менеджеру</a>
+                    <a className="text-decoration-none" href={"https://wa.me/" + managerPhone} target="_blank" rel="noreferrer">Написати менеджеру</a>
                     <div className="small text-muted">Замовлення та консультації</div>
                   </div>
                 </div>
@@ -59,7 +59,7 @@ export default function Contact() {
                   <div className="text-danger fs-4"><FaMapMarkerAlt /></div>
                   <div>
                     <div className="fw-semibold">Місто</div>
-                    <div>Чернігів, Україна</div>
+                    <div>{settings.city || "Чернігів"}, Україна</div>
                     <div className="small text-muted">Уточніть адресу доставки у менеджера</div>
                   </div>
                 </div>
@@ -67,7 +67,7 @@ export default function Contact() {
                   <div className="text-danger fs-4"><FaClock /></div>
                   <div>
                     <div className="fw-semibold">Графік роботи</div>
-                    <div>Актуальний графік уточнюйте у менеджера</div>
+                    <div>{Object.entries(settings.opening_hours || {}).map(([day, hours]) => day + ": " + hours).join(" · ") || "Актуальний графік уточнюйте у менеджера"}</div>
                   </div>
                 </div>
                 <hr className="my-4" />
