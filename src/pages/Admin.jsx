@@ -58,6 +58,17 @@ export default function Admin() {
     const { data, error: e } = await supabase.from("customers").select("id,name,phone,created_at").order("created_at", { ascending: false }).limit(500);
     if (e) throw e; setCustomers(data || []);
   }, []);
+  const loadSettings = useCallback(async () => {
+    const { data, error: e } = await supabase.from("restaurant_settings").select("*").eq("id", 1).maybeSingle();
+    if (e) throw e;
+    if (data) setRestaurantSettings({
+      ...data,
+      delivery_fee: String(data.delivery_fee),
+      minimum_order: String(data.minimum_order),
+      delivery_radius_km: String(data.delivery_radius_km),
+      opening_hours: data.opening_hours || {}
+    });
+  }, []);
   const loadReviews = useCallback(async () => {
     const { data, error: e } = await supabase.from("reviews").select("id,customer_name,rating,message,is_approved,created_at").order("created_at", { ascending: false }).limit(300);
     if (e) throw e; setReviews(data || []);
