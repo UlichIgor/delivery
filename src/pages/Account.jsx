@@ -81,7 +81,7 @@ export default function Account() {
     setLoading(true);
     try {
       const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}${window.location.pathname}`,
+        redirectTo: `${window.location.origin}${window.location.pathname}#/account`,
       });
       if (resetError) throw resetError;
       setNotice("Якщо обліковий запис із цією адресою існує, лист для відновлення пароля надіслано. Перевірте пошту та папку «Спам».");
