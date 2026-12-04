@@ -12,7 +12,7 @@ import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
 import Account from "./pages/Account";
 import Gallery from "./pages/Gallery";
-import { getProducts, isSupabaseConfigured } from "./lib/supabase";
+import { getProducts, isSupabaseConfigured, supabase } from "./lib/supabase";
 
 const CART_STORAGE_KEY = "feast-sushi-cart";
 
@@ -286,7 +286,27 @@ class App extends React.Component {
       getProducts()
         .then((items) => { if (items && items.length) this.setState({ items }); })
         .catch((error) => console.error("Не вдалося завантажити меню з Supabase:", error));
+
+      const openAccountAfterAuth = () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("auth") !== "account") return;
+        window.history.replaceState({}, document.title, window.location.pathname);
+        window.location.hash = "/account";
+      };
+
+      this.authSubscription = supabase.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_IN" && session) openAccountAfterAuth();
+      }).data.subscription;
+
+      supabase.auth.getSession().then(({ data, error }) => {
+        if (error) console.error("Помилка перевірки сесії:", error);
+        if (data.session) openAccountAfterAuth();
+      });
     }
+  }
+
+  componentWillUnmount() {
+    if (this.authSubscription) this.authSubscription.unsubscribe();
   }
 
   componentDidUpdate(previousProps, previousState) {
