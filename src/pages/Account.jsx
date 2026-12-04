@@ -79,26 +79,6 @@ export default function Account() {
     finally { setLoading(false); }
   };
 
-  const requestPasswordReset = async () => {
-    setError(""); setNotice("");
-    if (!email.trim()) {
-      setError("Введіть email, на який зареєстровано обліковий запис.");
-      return;
-    }
-    setLoading(true);
-    try {
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}${window.location.pathname}#/account`,
-      });
-      if (resetError) throw resetError;
-      setNotice("Якщо обліковий запис із цією адресою існує, лист для відновлення пароля надіслано. Перевірте пошту та папку «Спам».");
-    } catch (e) {
-      setError(e.message || "Не вдалося надіслати лист для відновлення пароля.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const saveNewPassword = async (event) => {
     event.preventDefault();
     setError(""); setNotice("");
