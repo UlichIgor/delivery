@@ -218,9 +218,11 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
                 required
                 minLength={5}
                 autoComplete="street-address"
+                placeholder="Місто, вулиця, будинок, квартира"
                 value={customer.address}
                 onChange={(event) => setCustomer({ ...customer, address: event.target.value })}
               />
+              <Form.Text muted>Можна вказати будь-яке місто України. Менеджер підтвердить можливість, вартість і термін доставки.</Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
               <Form.Label>Коментар до замовлення</Form.Label>
