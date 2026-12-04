@@ -340,3 +340,31 @@ main.main,
     background-color: var(--fs-paper);
   }
 }
+
+/* Match the review-page canvas and give dish cards a subtly deeper tone */
+html,
+body,
+#root,
+#root > .App,
+main.main,
+.container-fluid:not(.Poster),
+.feast-about,
+.feast-reviews {
+  background-color: #f6f4ef;
+}
+
+.main.main .item {
+  background: #eeece6;
+  border-color: #dedbd2;
+  box-shadow: 0 8px 24px rgba(16, 29, 49, .075);
+}
+
+.main.main .item:hover {
+  background: #e9e7e0;
+  border-color: rgba(82, 118, 110, .48);
+  box-shadow: 0 16px 36px rgba(16, 29, 49, .12);
+}
+
+.main.main .item .item__image {
+  background: #e4e2dc;
+}
