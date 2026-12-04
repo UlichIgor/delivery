@@ -64,8 +64,15 @@ export default function Account() {
         if (!data.session) setNotice("Реєстрацію створено. Перевірте пошту та підтвердьте email, після чого увійдіть.");
         else setNotice("Обліковий запис покупця створено.");
       } else {
-        const { error: loginError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        const { error: loginError } = await supabase.auth.signInWithOtp({
+          email: email.trim(),
+          options: {
+            shouldCreateUser: false,
+            emailRedirectTo: `${window.location.origin}${window.location.pathname}#/account`,
+          },
+        });
         if (loginError) throw loginError;
+        setNotice("Посилання для входу надіслано на вашу пошту. Відкрийте лист і натисніть посилання, щоб увійти до кабінету.");
       }
       setPassword("");
     } catch (e) { setError(e.message || "Не вдалося виконати запит."); }
@@ -158,12 +165,10 @@ export default function Account() {
           <Form onSubmit={submit}>
             {mode === "signup" && <Form.Group className="mb-3"><Form.Label>Ваше ім’я</Form.Label><Form.Control required minLength={2} value={name} onChange={(e) => setName(e.target.value)} /></Form.Group>}
             <Form.Group className="mb-3"><Form.Label>Email</Form.Label><Form.Control type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Form.Group>
-            <Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} /></Form.Group>
-            <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зачекайте…" : mode === "signup" ? "Створити акаунт" : "Увійти"}</Button>
+            {mode === "signup" && <Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} /><Form.Text muted>Щонайменше 8 символів.</Form.Text></Form.Group>}
+            <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зачекайте…" : mode === "signup" ? "Створити акаунт" : "Надіслати посилання для входу"}</Button>
           </Form>
-          {mode === "login" && <div className="text-center mt-3">
-            <Button variant="link" className="p-0 text-dark" onClick={requestPasswordReset} disabled={loading}>Забули пароль?</Button>
-          </div>}
+          {mode === "login" && <p className="small text-muted text-center mt-3 mb-0">Вхід без пароля: ми надішлемо одноразове посилання на вашу електронну пошту. Реєстрація нового покупця залишається доступною окремо.</p>}
           <p className="small text-muted mt-3 mb-0">Можна оформлювати замовлення і без реєстрації — кошик та гостьове оформлення залишаються доступними.</p>
         </Card.Body></Card>
       </Col></Row>
