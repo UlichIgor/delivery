@@ -68,7 +68,7 @@ export default function Account() {
           email: email.trim(),
           options: {
             shouldCreateUser: false,
-            emailRedirectTo: `${window.location.origin}${window.location.pathname}#/account`,
+            emailRedirectTo: `${window.location.origin}${window.location.pathname}?auth=account`,
           },
         });
         if (loginError) throw loginError;
