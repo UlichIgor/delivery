@@ -368,6 +368,7 @@ class App extends React.Component {
                 />
                 <Items
                   items={visibleItems}
+                  orders={this.state.orders}
                   onAdd={this.addToOrder}
                   onResetFilters={() => {
                     this.setState({ activeCategory: "all", searchQuery: "" });
