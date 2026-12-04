@@ -10,7 +10,7 @@ import {
   Form,
 } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { FaShoppingCart } from "react-icons/fa";
+import { FaShoppingCart, FaHome, FaMapMarkerAlt, FaUser, FaUtensils } from "react-icons/fa";
 
 import Order from "./Order";
 import { createOrder, getRestaurantSettings, isSupabaseConfigured } from "../lib/supabase";
@@ -275,6 +275,13 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
           {cartSummary}
         </section>
       )}
+      <nav className="mobile-app-nav" aria-label="Основна навігація">
+        <Link to="/" onClick={() => setMenuExpanded(false)}><FaHome aria-hidden="true" /><span>Головна</span></Link>
+        <a href="#menu" onClick={() => setMenuExpanded(false)}><FaUtensils aria-hidden="true" /><span>Меню</span></a>
+        <Link to="/gallery" onClick={() => setMenuExpanded(false)}><FaMapMarkerAlt aria-hidden="true" /><span>Доставка</span></Link>
+        <button type="button" onClick={() => { setCartClosing(false); setCartOpen((value) => !value); }} aria-label="Відкрити кошик"><FaShoppingCart aria-hidden="true" /><span>Кошик{cartItemCount ? ` · ${cartItemCount}` : ""}</span></button>
+        <Link to="/account" onClick={() => setMenuExpanded(false)}><FaUser aria-hidden="true" /><span>Кабінет</span></Link>
+      </nav>
     </>
   );
 }
