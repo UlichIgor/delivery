@@ -93,12 +93,17 @@ span.Circle{
   order: 0;
   flex: 0 1 auto;
   margin-right: 0;
+}
 
-  img {
-    display: block;
-    width: clamp(150px, 18vw, 241px);
-    height: auto;
-  }
+.site-navbar__brand-title {
+  display: inline-block;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
 .site-navbar .navbar-collapse {
