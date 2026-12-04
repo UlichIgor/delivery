@@ -187,7 +187,7 @@ export default function Admin() {
   const exportOrders = () => {
     const headers = ["Номер", "Дата", "Клієнт", "Телефон", "Адреса", "Склад", "Доставка", "Сума", "Статус", "Примітка"];
     const rows = filteredOrders.map((o) => [o.id, date(o.created_at), o.customer?.name || o.customer_name || "", o.customer?.phone || o.customer_phone || "", o.delivery_address || "", (o.items || []).map((i) => `${i.product_title} x${i.quantity}`).join("; "), o.delivery_fee || 0, o.total || 0, STATUSES[o.status] || o.status, o.notes || ""]);
-    const csv = [headers, ...rows].map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+    const csv = [headers, ...rows].map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, "\\\"\\\"")}"`).join(";")).join("\r\n");
     const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a"); link.href = url; link.download = `feast-sushi-orders-${new Date().toISOString().slice(0,10)}.csv`;
