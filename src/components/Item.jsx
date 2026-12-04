@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { FaPlus, FaShoppingCart } from "react-icons/fa";
 import formatPrice from "../lib/formatPrice";
 
-function Item({ item, onAdd }) {
+function Item({ item, onAdd, isInCart }) {
   const imageName = typeof item.img === "string" ? item.img.trim() : "";
   const imageSrc = imageName
     ? `${process.env.PUBLIC_URL}/images/${imageName}`
@@ -26,12 +26,13 @@ function Item({ item, onAdd }) {
           <strong>{formatPrice(item.price)}</strong>
           <button
             type="button"
-            className="item__btn"
-            aria-label={`Додати до кошика: ${item.title}`}
+            className={`item__btn${isInCart ? " is-in-cart" : ""}`}
+            aria-label={isInCart ? `${item.title} у кошику` : `Додати до кошика: ${item.title}`}
+            aria-pressed={isInCart}
             onClick={() => onAdd(item)}
           >
             <FaPlus aria-hidden="true" />
-            <span>До кошика</span>
+            <span>{isInCart ? "У кошику" : "До кошика"}</span>
             <FaShoppingCart aria-hidden="true" />
           </button>
         </div>
@@ -50,6 +51,7 @@ Item.propTypes = {
     price: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   }).isRequired,
   onAdd: PropTypes.func.isRequired,
+  isInCart: PropTypes.bool,
 };
 
 export default Item;
