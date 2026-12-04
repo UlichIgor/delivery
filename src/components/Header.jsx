@@ -10,7 +10,6 @@ import {
   Form,
 } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import Image from "react-bootstrap/Image";
 import { FaShoppingCart } from "react-icons/fa";
 
 import Order from "./Order";
