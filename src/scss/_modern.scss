@@ -1,19 +1,19 @@
 /* Feast Sushi Delivery — app-ready responsive visual system */
 :root {
-  --fs-ink: #101d31;
-  --fs-ink-soft: #17263b;
-  --fs-accent: #8fb8ad;
-  --fs-accent-bright: #b7d2ca;
-  --fs-paper: #f6f4ef;
-  --fs-card: #202a38;
-  --fs-muted: #b7bfca;
+  --fs-ink: rgb(3, 5, 9);
+  --fs-ink-soft: rgb(23, 38, 59);
+  --fs-accent: rgb(143, 184, 173);
+  --fs-accent-bright: rgb(183, 210, 202);
+  --fs-paper: rgb(246, 244, 239);
+  --fs-card: rgb(32, 42, 56);
+  --fs-muted: rgb(183, 191, 202);
   --fs-radius: 20px;
 }
 
 html { scroll-padding-top: 88px; }
 body {
   background: var(--fs-paper);
-  color: #182231;
+  color: rgb(24, 34, 49);
   font-family: "Montserrat", "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -29,7 +29,7 @@ body {
   border-bottom: 1px solid rgba(255,255,255,.08);
   box-shadow: 0 8px 28px rgba(16,29,49,.16);
 }
-.site-navbar__container { max-width: 1480px; min-height: 64px; }
+.site-navbar__container { max-width: 1920px; min-height: 64px; }
 .site-navbar__brand { display: inline-flex; align-items: center; gap: 8px; }
 .site-navbar__brand::before {
   content: "";
@@ -37,7 +37,7 @@ body {
   height: 42px;
   display: inline-block;
   flex: 0 0 auto;
-  background: url("https://ulichigor.github.io/delivery/images/delivery-scooter-mark.svg") center / contain no-repeat;
+  background: url("https://ulichigor.github.io/delivery/images/") center / contain no-repeat;
 }
 .site-navbar__brand-title {
   color: #fff;
