@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import Item from "./Item";
 
-function Items({ items, onAdd, onResetFilters }) {
+function Items({ items, orders, onAdd, onResetFilters }) {
   if (items.length === 0) {
     return (
       <section className="menu-empty" aria-live="polite">
@@ -17,7 +17,7 @@ function Items({ items, onAdd, onResetFilters }) {
   return (
     <main className="main">
       {items.map((item) => (
-        <Item key={item.id} item={item} onAdd={onAdd} />
+        <Item key={item.id} item={item} onAdd={onAdd} isInCart={orders.some((order) => String(order.id) === String(item.id))} />
       ))}
     </main>
   );
@@ -35,6 +35,7 @@ Items.propTypes = {
       amount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
     })
   ).isRequired,
+  orders: PropTypes.arrayOf(PropTypes.shape({ id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired })).isRequired,
   onAdd: PropTypes.func.isRequired,
   onResetFilters: PropTypes.func.isRequired,
 };
