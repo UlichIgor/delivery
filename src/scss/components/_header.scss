@@ -95,9 +95,9 @@ span.Circle{
   margin-right: 0;
 }
 
-.site-navbar__brand-title {
+span.site-navbar__brand-title {
   display: inline-block;
-  color: #fff;
+ color: $accent;
   font-family: "Montserrat", sans-serif;
   font-size: clamp(24px, 2.2vw, 34px);
   font-style: italic;
