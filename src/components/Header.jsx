@@ -119,13 +119,7 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
       >
         <Container fluid className="site-navbar__container">
           <Navbar.Brand href="#/" className="site-navbar__brand">
-            <Image
-              src={`${process.env.PUBLIC_URL}/images/logo.webp`}
-              height={118}
-              width={241}
-              className="d-inline-block align-center"
-              alt="Feast Sushi"
-            />
+            <span className="site-navbar__brand-title">Feast Sushi</span>
           </Navbar.Brand>
           <div className="site-navbar__controls">
             <Button
