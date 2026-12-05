@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Badge, Button, Card, Col, Container, Form, Modal, Nav, Row, Spinner, Table } from "react-bootstrap";
 import { supabase, getAdminOrders, updateAdminOrderStatus, deleteAdminOrder } from "../lib/supabase";
+import AuthMFA from "../components/AuthMFA";
 
 const STATUSES = { new: "Нове", confirmed: "Підтверджено", preparing: "Готується", delivering: "Доставляється", completed: "Виконано", cancelled: "Скасовано" };
 const VARIANTS = { new: "warning", confirmed: "info", preparing: "primary", delivering: "secondary", completed: "success", cancelled: "danger" };
@@ -11,6 +12,7 @@ const CATEGORIES = [{ value: "sets", label: "Сети" }, { value: "rolls", labe
 
 export default function Admin() {
   const [session, setSession] = useState(null);
+  const [mfaVerified, setMfaVerified] = useState(false);
   const [checked, setChecked] = useState(false);
   const [email] = useState("ulichigor55@gmail.com");
   const [tab, setTab] = useState("dashboard");
@@ -49,7 +51,7 @@ export default function Admin() {
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
 
-  const isAdmin = session?.user?.app_metadata?.role === "admin";
+  useEffect(() => { setMfaVerified(false); }, [session?.user?.id]);\n\n  const isAdmin = session?.user?.app_metadata?.role === "admin" && session?.user?.email?.toLowerCase() === email;
   const loadOrders = useCallback(async () => setOrders(await getAdminOrders()), []);
   const loadProducts = useCallback(async () => {
     const { data, error: e } = await supabase.from("products").select("id,title,description,category,price,image,is_active,created_at").order("id");
@@ -216,7 +218,7 @@ export default function Admin() {
   if (!checked) return <Container className="admin-page py-5 text-center"><Spinner animation="border" /><p>Перевіряємо авторизацію…</p></Container>;
   if (!supabase) return <Container className="admin-page py-5"><Alert variant="danger">Supabase не налаштовано. Перевірте змінні середовища.</Alert></Container>;
   if (!session) return <Container className="admin-page py-5"><Row className="justify-content-center"><Col xs={12} md={7} lg={5}><Card className="admin-login-card"><Card.Body className="p-4 p-md-5"><p className="admin-eyebrow">FEAST SUSHI</p><h1 className="h2">Панель адміністратора</h1><p className="text-muted mb-4">Увійдіть до робочого простору ресторану.</p>{error && <Alert variant="danger">{error}</Alert>}<Form onSubmit={login}><Form.Group className="mb-4"><Form.Label>Адміністратор</Form.Label><Form.Control type="email" value={email} readOnly disabled /></Form.Group><Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Надсилаємо…" : "Надіслати посилання для входу"}</Button><p className="small text-muted mt-3 mb-0">Пароль не потрібен. Одноразове посилання прийде на пошту адміністратора.</p></Form></Card.Body></Card></Col></Row></Container>;
-  if (!isAdmin) return <Container className="admin-page py-5"><Alert variant="warning">У цього облікового запису немає прав адміністратора.</Alert><Button variant="outline-light" onClick={logout}>Вийти</Button></Container>;
+  if (!isAdmin) return <Container className="admin-page py-5"><Alert variant="warning">У цього облікового запису немає прав адміністратора.</Alert><Button variant="outline-light" onClick={logout}>Вийти</Button></Container>;\n  if (!mfaVerified) return <AuthMFA onVerified={() => setMfaVerified(true)} title="Захищений вхід адміністратора" description="Після посилання з email підтвердіть вхід одноразовим кодом. Для доступу до панелі обов’язкова двофакторна авторизація." />;
 
   return <Container fluid className="admin-page py-4 py-md-5">
     <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><p className="admin-eyebrow mb-1">FEAST SUSHI · CONTROL CENTER</p><h1 className="h2 mb-1">Адміністративна панель</h1><p className="text-muted mb-0">{session.user.email}</p></div><div className="d-flex gap-2"><Button variant="outline-light" onClick={refresh} disabled={loading}>{loading ? "Оновлення…" : "Оновити дані"}</Button><Button variant="dark" onClick={logout}>Вийти</Button></div></div>
