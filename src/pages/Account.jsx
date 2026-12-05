@@ -2,7 +2,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Alert, Badge, Button, Card, Col, Container, Form, Row, Spinner, Table } from "react-bootstrap";
 import { supabase, getBuyerOrderHistory } from "../lib/supabase";
-import AuthMFA from "../components/AuthMFA";
 
 const STATUS = { new: "Нове", confirmed: "Підтверджено", preparing: "Готується", delivering: "Доставляється", completed: "Виконано", cancelled: "Скасовано" };
 const VARIANT = { new: "warning", confirmed: "info", preparing: "primary", delivering: "secondary", completed: "success", cancelled: "danger" };
@@ -11,7 +10,6 @@ const date = (value) => new Intl.DateTimeFormat("uk-UA", { dateStyle: "short", t
 
 export default function Account() {
   const [session, setSession] = useState(null);
-  const [mfaVerified, setMfaVerified] = useState(false);
   const [checked, setChecked] = useState(false);
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
@@ -42,17 +40,15 @@ export default function Account() {
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
 
-  useEffect(() => { setMfaVerified(false); }, [session?.user?.id]);
-
   const refreshOrders = useCallback(async () => {
-    if (!session?.user?.id || !mfaVerified) return;
+    if (!session?.user?.id) return;
     setLoading(true); setError("");
     try { setOrders(await getBuyerOrderHistory(session.user.id)); }
     catch (e) { setError(e.message || "Не вдалося завантажити історію замовлень."); }
     finally { setLoading(false); }
-  }, [session, mfaVerified]);
+  }, [session]);
 
-  useEffect(() => { if (session && mfaVerified) refreshOrders(); else setOrders([]); }, [session, mfaVerified, refreshOrders]);
+  useEffect(() => { if (session) refreshOrders(); else setOrders([]); }, [session, refreshOrders]);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -68,19 +64,32 @@ export default function Account() {
         if (!data.session) setNotice("Реєстрацію створено. Перевірте пошту та підтвердьте email, після чого увійдіть.");
         else setNotice("Обліковий запис покупця створено.");
       } else {
-        const { error: loginError } = await supabase.auth.signInWithOtp({
+        const { error: loginError } = await supabase.auth.signInWithPassword({
           email: email.trim(),
-          options: {
-            shouldCreateUser: false,
-            emailRedirectTo: `${window.location.origin}${window.location.pathname}?auth=account`,
-          },
+          password,
         });
         if (loginError) throw loginError;
-        setNotice("Посилання для входу надіслано на вашу пошту. Відкрийте лист і натисніть посилання, щоб увійти до кабінету.");
+        setNotice("Вхід до особистого кабінету виконано успішно.");
       }
       setPassword("");
     } catch (e) { setError(e.message || "Не вдалося виконати запит."); }
     finally { setLoading(false); }
+  };
+
+  const requestPasswordReset = async (event) => {
+    event.preventDefault();
+    setLoading(true); setError(""); setNotice("");
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}${window.location.pathname}#/account`,
+      });
+      if (resetError) throw resetError;
+      setNotice("Посилання для створення нового пароля надіслано на вашу пошту.");
+    } catch (e) {
+      setError(e.message || "Не вдалося надіслати лист для відновлення пароля.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const saveNewPassword = async (event) => {
@@ -124,7 +133,7 @@ export default function Account() {
           <Form onSubmit={saveNewPassword}>
             <Form.Group className="mb-4">
               <Form.Label>Новий пароль</Form.Label>
-              <Form.Control type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
+              <Form.Control type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
               <Form.Text muted>Щонайменше 8 символів.</Form.Text>
             </Form.Group>
             <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зберігаємо…" : "Зберегти новий пароль"}</Button>
@@ -134,7 +143,23 @@ export default function Account() {
     </Container>
   );
 
-  if (session && !mfaVerified) return <AuthMFA onVerified={() => setMfaVerified(true)} title="Захист кабінету покупця" description="Підтвердіть вхід кодом із вашого застосунку-автентифікатора. Це обов’язковий другий етап входу." />;
+  if (!session && mode === "forgot") return (
+    <Container className="py-5">
+      <Row className="justify-content-center"><Col xs={12} md={7} lg={5}>
+        <Card><Card.Body className="p-4 p-md-5">
+          <h1 className="h2 mb-2">Відновлення пароля</h1>
+          <p className="text-muted">Вкажіть email, на який зареєстровано обліковий запис.</p>
+          {error && <Alert variant="danger">{error}</Alert>}
+          {notice && <Alert variant="success">{notice}</Alert>}
+          <Form onSubmit={requestPasswordReset}>
+            <Form.Group className="mb-3"><Form.Label>Email</Form.Label><Form.Control type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Form.Group>
+            <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Надсилаємо…" : "Надіслати посилання"}</Button>
+          </Form>
+          <Button variant="link" className="w-100 mt-2" onClick={() => { setMode("login"); setError(""); setNotice(""); }}>Повернутися до входу</Button>
+        </Card.Body></Card>
+      </Col></Row>
+    </Container>
+  );
 
   if (!session) return (
     <Container className="py-5">
@@ -151,10 +176,11 @@ export default function Account() {
           <Form onSubmit={submit}>
             {mode === "signup" && <Form.Group className="mb-3"><Form.Label>Ваше ім’я</Form.Label><Form.Control required minLength={2} value={name} onChange={(e) => setName(e.target.value)} /></Form.Group>}
             <Form.Group className="mb-3"><Form.Label>Email</Form.Label><Form.Control type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Form.Group>
-            {mode === "signup" && <Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} /><Form.Text muted>Щонайменше 8 символів.</Form.Text></Form.Group>}
-            <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зачекайте…" : mode === "signup" ? "Створити акаунт" : "Надіслати посилання для входу"}</Button>
+            {(mode === "signup" || mode === "login") && <Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} /><Form.Text muted>Щонайменше 8 символів.</Form.Text></Form.Group>}
+            <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зачекайте…" : mode === "signup" ? "Створити акаунт" : "Увійти"}</Button>
           </Form>
-          {mode === "login" && <p className="small text-muted text-center mt-3 mb-0">Вхід без пароля: ми надішлемо одноразове посилання на вашу електронну пошту. Реєстрація нового покупця залишається доступною окремо.</p>}
+          {mode === "login" && <Button variant="link" className="w-100 mt-2" onClick={() => { setMode("forgot"); setError(""); setNotice(""); }}>Забули пароль?</Button>}
+          {mode === "login" && <p className="small text-muted text-center mt-2 mb-0">Введіть email і пароль, які ви вказали під час реєстрації.</p>}
           <p className="small text-muted mt-3 mb-0">Можна оформлювати замовлення і без реєстрації — кошик та гостьове оформлення залишаються доступними.</p>
         </Card.Body></Card>
       </Col></Row>
