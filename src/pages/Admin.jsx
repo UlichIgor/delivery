@@ -78,17 +78,17 @@ export default function Admin() {
   }, []);
 
   const refresh = useCallback(async () => {
-    if (!isAdmin) return;
+    if (!isAdmin || !mfaVerified) return;
     setLoading(true); setError("");
     try { await Promise.all([loadOrders(), loadProducts(), loadCustomers(), loadReviews(), loadSettings()]); }
     catch (e) { setError(e.message || "Не вдалося завантажити дані панелі."); }
     finally { setLoading(false); }
-  }, [isAdmin, loadOrders, loadProducts, loadCustomers, loadReviews, loadSettings]);
+  }, [isAdmin, mfaVerified, loadOrders, loadProducts, loadCustomers, loadReviews, loadSettings]);
 
-  useEffect(() => { if (isAdmin) refresh(); else { setOrders([]); setProducts([]); setCustomers([]); setReviews([]); } }, [isAdmin, refresh]);
+  useEffect(() => { if (isAdmin && mfaVerified) refresh(); else { setOrders([]); setProducts([]); setCustomers([]); setReviews([]); } }, [isAdmin, mfaVerified, refresh]);
 
   useEffect(() => {
-    if (!isAdmin) return undefined;
+    if (!isAdmin || !mfaVerified) return undefined;
     const channel = supabase.channel("feast-admin-live")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "orders" }, (payload) => {
         const item = { id: payload.new.id, status: payload.new.status, total: payload.new.total, created_at: payload.new.created_at };
@@ -100,7 +100,7 @@ export default function Admin() {
         loadOrders().catch((e) => setError(e.message));
       }).subscribe();
     return () => { supabase.removeChannel(channel); };
-  }, [isAdmin, loadOrders]);
+  }, [isAdmin, mfaVerified, loadOrders]);
 
   const login = async (event) => {
     event.preventDefault(); setLoading(true); setError(""); setNotice("");
