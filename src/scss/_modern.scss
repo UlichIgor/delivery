@@ -1523,3 +1523,61 @@ input[type="reset"]:hover,
 .Poster button.Poster__btn.btn-light {
   border-radius: 7px !important;
 }
+
+
+/* FEAST SUSHI — pearl-sage accent paired with signature gold */
+:root {
+  --fs-pearl-green: #a9bcae;
+  --fs-pearl-green-light: #c5d2c8;
+  --fs-pearl-green-soft: rgba(169, 188, 174, 0.16);
+}
+
+/* A restrained gold-to-pearl finish for interactive states */
+a:hover,
+a:focus-visible {
+  color: var(--fs-pearl-green-light);
+  text-decoration-color: var(--fs-pearl-green);
+}
+button:hover,
+button:focus-visible,
+.btn:hover,
+.btn:focus-visible,
+.Poster__btn.btn-light:hover,
+.main.main .item .item__btn:hover,
+.main.main .item .item__btn:focus-visible {
+  border-color: var(--fs-pearl-green) !important;
+  background: linear-gradient(110deg, #b58a4b 0%, #a9bcae 100%) !important;
+  color: #17140f !important;
+}
+.form-control:focus,
+.form-select:focus,
+.menu-search input:focus {
+  border-color: var(--fs-pearl-green) !important;
+  box-shadow: 0 0 0 0.18rem var(--fs-pearl-green-soft) !important;
+}
+
+/* Social icons stay calm: no bright hover background */
+.footerFirst__content_icons .iconsLink,
+.footerFirst__content_icons .iconsLink:hover,
+.footerFirst__content_icons .iconsLink:focus-visible {
+  background: transparent !important;
+  border-color: rgba(169, 188, 174, 0.58) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.footerFirst__content_icons .iconsLink img,
+.footerFirst__content_icons .iconsLink:hover img,
+.footerFirst__content_icons .iconsLink:focus-visible img {
+  filter: sepia(0.45) saturate(0.9) hue-rotate(55deg) brightness(1.08) !important;
+  transform: none !important;
+}
+.footerFirst__content_icons .iconsLink:focus-visible {
+  outline: 2px solid var(--fs-pearl-green) !important;
+  outline-offset: 3px;
+}
+.footerFirst__content_title h5,
+.footerBotom a:hover,
+.footerBotom__autor a:hover,
+.footerBotom__date a:hover {
+  color: var(--fs-pearl-green) !important;
+}
