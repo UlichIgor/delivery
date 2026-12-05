@@ -48,9 +48,9 @@ export default function Account() {
     try { setOrders(await getBuyerOrderHistory(session.user.id)); }
     catch (e) { setError(e.message || "Не вдалося завантажити історію замовлень."); }
     finally { setLoading(false); }
-  }, [session]);
+  }, [session, mfaVerified]);
 
-  useEffect(() => { if (session) refreshOrders(); else setOrders([]); }, [session, refreshOrders]);
+  useEffect(() => { if (session && mfaVerified) refreshOrders(); else setOrders([]); }, [session, mfaVerified, refreshOrders]);
 
   const submit = async (event) => {
     event.preventDefault();
