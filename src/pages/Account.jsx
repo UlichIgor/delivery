@@ -176,7 +176,7 @@ export default function Account() {
           <Form onSubmit={submit}>
             {mode === "signup" && <Form.Group className="mb-3"><Form.Label>Ваше ім’я</Form.Label><Form.Control required minLength={2} value={name} onChange={(e) => setName(e.target.value)} /></Form.Group>}
             <Form.Group className="mb-3"><Form.Label>Email</Form.Label><Form.Control type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Form.Group>
-            {(mode === "signup" || mode === "login") && <Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} /><Form.Text muted>Щонайменше 8 символів.</Form.Text></Form.Group>}
+            {(mode === "signup" || mode === "login") && <Form.Group className="mb-4"><Form.Label>Пароль</Form.Label><Form.Control type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={mode === "signup" ? 8 : undefined} required value={password} onChange={(e) => setPassword(e.target.value)} />{mode === "signup" && <Form.Text muted>Щонайменше 8 символів.</Form.Text>}</Form.Group>}
             <Button type="submit" variant="dark" className="w-100" disabled={loading}>{loading ? "Зачекайте…" : mode === "signup" ? "Створити акаунт" : "Увійти"}</Button>
           </Form>
           {mode === "login" && <Button variant="link" className="w-100 mt-2" onClick={() => { setMode("forgot"); setError(""); setNotice(""); }}>Забули пароль?</Button>}
