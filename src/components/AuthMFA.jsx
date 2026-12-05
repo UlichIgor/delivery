@@ -1,0 +1,149 @@
+import { useEffect, useState } from "react";
+import { Alert, Button, Card, Col, Container, Form, Row, Spinner } from "react-bootstrap";
+import { supabase } from "../lib/supabase";
+
+export default function AuthMFA({ onVerified, title = "Двофакторний захист Feast Sushi", description = "Підтвердіть вхід одноразовим кодом із застосунку-автентифікатора." }) {
+  const [step, setStep] = useState("loading");
+  const [factorId, setFactorId] = useState("");
+  const [challengeId, setChallengeId] = useState("");
+  const [qrCode, setQrCode] = useState("");
+  const [secret, setSecret] = useState("");
+  const [code, setCode] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    const prepare = async () => {
+      setStep("loading");
+      setError("");
+      try {
+        const [{ data: aal, error: aalError }, { data: factors, error: factorsError }] = await Promise.all([
+          supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+          supabase.auth.mfa.listFactors(),
+        ]);
+        if (aalError) throw aalError;
+        if (factorsError) throw factorsError;
+        if (!active) return;
+
+        if (aal?.currentLevel === "aal2" && aal?.nextLevel === "aal2") {
+          onVerified();
+          return;
+        }
+
+        const verified = (factors?.totp || []).find((factor) => factor.status === "verified");
+        let selectedFactorId = verified?.id || "";
+
+        if (!selectedFactorId) {
+          for (const pending of (factors?.totp || []).filter((factor) => factor.status !== "verified")) {
+            const { error: removeError } = await supabase.auth.mfa.unenroll({ factorId: pending.id });
+            if (removeError) throw removeError;
+          }
+          const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({
+            factorType: "totp",
+            friendlyName: "Feast Sushi authenticator",
+          });
+          if (enrollError) throw enrollError;
+          selectedFactorId = enrolled.id;
+          if (active) {
+            setQrCode(enrolled.totp?.qr_code || "");
+            setSecret(enrolled.totp?.secret || "");
+          }
+        }
+
+        const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: selectedFactorId });
+        if (challengeError) throw challengeError;
+        if (!active) return;
+        setFactorId(selectedFactorId);
+        setChallengeId(challenge.id);
+        setStep(verified ? "challenge" : "enroll");
+      } catch (e) {
+        if (active) {
+          setError(e.message || "Не вдалося підготувати двофакторну авторизацію.");
+          setStep("error");
+        }
+      }
+    };
+    prepare();
+    return () => { active = false; };
+  }, [onVerified]);
+
+  const verify = async (event) => {
+    event.preventDefault();
+    if (!/^\d{6,8}$/.test(code.trim())) {
+      setError("Введіть актуальний код із 6–8 цифр.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const { error: verifyError } = await supabase.auth.mfa.verify({
+        factorId,
+        challengeId,
+        code: code.trim(),
+      });
+      if (verifyError) throw verifyError;
+      const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aalError) throw aalError;
+      if (aal?.currentLevel !== "aal2") throw new Error("Другий фактор ще не підтверджено. Спробуйте ще раз.");
+      onVerified();
+    } catch (e) {
+      setError(e.message || "Неправильний або прострочений код.");
+      setCode("");
+      try {
+        const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId });
+        if (challengeError) throw challengeError;
+        setChallengeId(challenge.id);
+      } catch (challengeError) {
+        setError(challengeError.message || e.message);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+  };
+
+  return (
+    <Container className="py-5">
+      <Row className="justify-content-center">
+        <Col xs={12} md={8} lg={6}>
+          <Card className="shadow-sm">
+            <Card.Body className="p-4 p-md-5">
+              <div className="text-center mb-3"><span className="fs-1" aria-hidden="true">🔐</span></div>
+              <h1 className="h3 text-center mb-2">{title}</h1>
+              <p className="text-muted text-center">{description}</p>
+              {step === "loading" && <div className="text-center py-4"><Spinner animation="border" /><p className="mt-2 mb-0">Перевіряємо захист облікового запису…</p></div>}
+              {step === "error" && <Alert variant="danger">{error}</Alert>}
+              {(step === "enroll" || step === "challenge") && (
+                <>
+                  {step === "enroll" ? (
+                    <>
+                      <Alert variant="info">Це перше налаштування 2FA. Відскануйте QR-код у Google Authenticator, Microsoft Authenticator або 1Password. Після цього введіть код із застосунку.</Alert>
+                      {qrCode && <div className="text-center my-3"><img alt="QR-код для двофакторної авторизації" src={`data:image/svg+xml;utf8,${encodeURIComponent(qrCode)}`} style={{ width: "min(240px, 100%)", height: "auto", background: "#fff", padding: 12, borderRadius: 8 }} /></div>}
+                      {secret && <Form.Group className="mb-3"><Form.Label>Ключ для ручного введення</Form.Label><Form.Control readOnly value={secret} onFocus={(e) => e.target.select()} /><Form.Text muted>Не передавайте цей ключ іншим людям.</Form.Text></Form.Group>}
+                    </>
+                  ) : (
+                    <Alert variant="success">Двофакторний захист уже підключено. Введіть поточний код із застосунку.</Alert>
+                  )}
+                  <Form onSubmit={verify}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Код автентифікатора</Form.Label>
+                      <Form.Control autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 8))} placeholder="123456" required />
+                    </Form.Group>
+                    {error && <Alert variant="danger">{error}</Alert>}
+                    <Button type="submit" variant="dark" className="w-100" disabled={loading || code.trim().length < 6}>{loading ? "Перевіряємо…" : step === "enroll" ? "Увімкнути 2FA та продовжити" : "Підтвердити вхід"}</Button>
+                  </Form>
+                </>
+              )}
+              {step === "error" && <Button variant="dark" className="w-100 mt-2" onClick={() => window.location.reload()}>Спробувати ще раз</Button>}
+              <Button variant="link" className="w-100 mt-3" onClick={signOut}>Вийти з облікового запису</Button>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+    </Container>
+  );
+}
