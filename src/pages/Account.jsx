@@ -72,7 +72,16 @@ export default function Account() {
         setNotice("Вхід до особистого кабінету виконано успішно.");
       }
       setPassword("");
-    } catch (e) { setError(e.message || "Не вдалося виконати запит."); }
+    } catch (e) {
+      const message = String(e?.message || "");
+      if (message.toLowerCase().includes("invalid login credentials")) {
+        setError("Неправильний email або пароль. Якщо ви раніше входили за посиланням чи не пам’ятаєте пароль, натисніть «Забули пароль?» і створіть новий.");
+      } else if (message.toLowerCase().includes("email not confirmed")) {
+        setError("Підтвердьте електронну пошту за посиланням у листі, який надійшов під час реєстрації.");
+      } else {
+        setError(message || "Не вдалося виконати запит.");
+      }
+    }
     finally { setLoading(false); }
   };
 
