@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Alert, Badge, Button, Card, Col, Container, Form, Row, Spinner, Table } from "react-bootstrap";
 import { supabase, getBuyerOrderHistory } from "../lib/supabase";
+import AuthMFA from "../components/AuthMFA";
 
 const STATUS = { new: "Нове", confirmed: "Підтверджено", preparing: "Готується", delivering: "Доставляється", completed: "Виконано", cancelled: "Скасовано" };
 const VARIANT = { new: "warning", confirmed: "info", preparing: "primary", delivering: "secondary", completed: "success", cancelled: "danger" };
@@ -10,6 +11,7 @@ const date = (value) => new Intl.DateTimeFormat("uk-UA", { dateStyle: "short", t
 
 export default function Account() {
   const [session, setSession] = useState(null);
+  const [mfaVerified, setMfaVerified] = useState(false);
   const [checked, setChecked] = useState(false);
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
@@ -43,7 +45,7 @@ export default function Account() {
   const refreshOrders = useCallback(async () => {
     if (!session) return;
     setLoading(true); setError("");
-    try { setOrders(await getBuyerOrderHistory()); }
+    try { setOrders(await getBuyerOrderHistory(session.user.id)); }
     catch (e) { setError(e.message || "Не вдалося завантажити історію замовлень."); }
     finally { setLoading(false); }
   }, [session]);
@@ -130,7 +132,7 @@ export default function Account() {
     </Container>
   );
 
-  if (!session) return (
+  if (session && !mfaVerified) return <AuthMFA onVerified={() => setMfaVerified(true)} title="Захист кабінету покупця" description="Підтвердіть вхід кодом із вашого застосунку-автентифікатора. Це обов’язковий другий етап входу." />;\n\n  if (!session) return (
     <Container className="py-5">
       <Row className="justify-content-center"><Col xs={12} md={7} lg={5}>
         <Card><Card.Body className="p-4 p-md-5">
