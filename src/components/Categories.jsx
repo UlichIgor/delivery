@@ -12,7 +12,7 @@ function Categories({
     <section className="menu-toolbar" id="menu" aria-labelledby="menu-title">
       <div className="menu-toolbar__heading">
         <div>
-          <p className="menu-toolbar__eyebrow">Feast Sushi · Чернігів</p>
+          <p className="menu-toolbar__eyebrow">Feast Sushi</p>
           <h1 id="menu-title">Меню</h1>
           <p className="menu-toolbar__description">
             Оберіть улюблені страви або знайдіть щось нове.
