@@ -1473,3 +1473,46 @@ input[type="reset"]:hover,
     transition: none;
   }
 }
+
+
+/* Header cart: keep the control dark, brighten the bag on hover */
+.site-navbar .Circle__box {
+  background: #17140f !important;
+  border: 1px solid rgba(181, 138, 75, 0.38) !important;
+  border-radius: 14px;
+  color: #b58a4b !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease, transform 0.22s ease;
+}
+.site-navbar .Circle__box .Shop {
+  color: #b58a4b !important;
+  transition: color 0.22s ease, filter 0.22s ease, transform 0.22s ease;
+}
+.site-navbar .Circle__box .Circle {
+  background: #3a2b19 !important;
+  color: #f5e6ce !important;
+  border: 1px solid rgba(181, 138, 75, 0.65);
+}
+.site-navbar .Circle__box:hover,
+.site-navbar .Circle__box:focus-visible,
+.site-navbar .Circle__box:focus {
+  background: #090806 !important;
+  border-color: #d0aa70 !important;
+  color: #f1c77e !important;
+  box-shadow: 0 0 0 3px rgba(181, 138, 75, 0.18),
+    0 5px 18px rgba(0, 0, 0, 0.42);
+  transform: translateY(-1px);
+}
+.site-navbar .Circle__box:hover .Shop,
+.site-navbar .Circle__box:focus-visible .Shop,
+.site-navbar .Circle__box:focus .Shop {
+  color: #f1c77e !important;
+  filter: drop-shadow(0 0 5px rgba(208, 170, 112, 0.55));
+  transform: scale(1.16);
+}
+.site-navbar .Circle__box:hover .Circle,
+.site-navbar .Circle__box:focus-visible .Circle {
+  background: #b58a4b !important;
+  color: #17140f !important;
+}
