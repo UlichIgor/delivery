@@ -1516,3 +1516,10 @@ input[type="reset"]:hover,
   background: #b58a4b !important;
   color: #17140f !important;
 }
+
+
+/* Poster CTA: compact 7px rounded corners */
+.Poster button.Poster__btn,
+.Poster button.Poster__btn.btn-light {
+  border-radius: 7px !important;
+}
