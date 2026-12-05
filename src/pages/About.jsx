@@ -85,15 +85,21 @@ export default function About() {
       <section className="about-hero">
         <Container className="position-relative">
           <div className="hero-copy">
-            <div className="eyebrow">Feast Sushi · Чернігів</div>
-            <h1>Смак, до якого <span>хочеться</span> повертатися</h1>
+            <div className="eyebrow">· Feast Sushi ·</div>
+            <h1>
+              Смак, до якого <span>хочеться</span> повертатися
+            </h1>
             <p>
               Feast Sushi — місце для тих, хто любить японську кухню та цінує
               можливість обрати улюблені смаки й замовити їх зручно онлайн.
             </p>
-            <Button href="#/" className="gold-btn mt-3">Переглянути меню</Button>
+            <Button href="#/" className="gold-btn mt-3">
+              Переглянути меню
+            </Button>
           </div>
-          <div className="floating-sushi" aria-hidden="true">🍣</div>
+          <div className="floating-sushi" aria-hidden="true">
+            🍣
+          </div>
         </Container>
       </section>
 
@@ -102,7 +108,7 @@ export default function About() {
           <Row className="align-items-center g-5">
             <Col lg={6}>
               <div className="section-kicker">Хто ми</div>
-              <h2 className="section-title">Про Feast Sushi</h2>
+              <h2 className="section-title">Feast Sushi</h2>
               <p className="muted-copy">
                 Ми створили цю сторінку, щоб знайомство з Feast Sushi було таким
                 же простим, як вибір страв у меню. Тут ви можете переглянути
@@ -110,7 +116,7 @@ export default function About() {
                 підтвердження замовлення.
               </p>
               <p className="muted-copy">
-                Працюємо з замовленнями у Чернігові. Перед оформленням доставки
+                Працюємо з замовленнями у вашому місті. Перед оформленням доставки
                 менеджер допоможе уточнити, чи можемо привезти замовлення за
                 вашою адресою, а також повідомить актуальні умови.
               </p>
@@ -122,7 +128,11 @@ export default function About() {
                   src={`${process.env.PUBLIC_URL}/images/grand-set-filadelfii.webp`}
                   alt="Асорті суші та ролів"
                   className="w-100"
-                  style={{ display: "block", minHeight: 300, objectFit: "cover" }}
+                  style={{
+                    display: "block",
+                    minHeight: 300,
+                    objectFit: "cover",
+                  }}
                   loading="lazy"
                 />
               </div>
@@ -137,29 +147,45 @@ export default function About() {
             <div className="section-kicker">Наш підхід</div>
             <h2 className="section-title">Що важливо для нас</h2>
             <p className="muted-copy mx-auto" style={{ maxWidth: 650 }}>
-              Зручний вибір, зрозуміла комунікація та увага до деталей на кожному етапі.
+              Зручний вибір, зрозуміла комунікація та увага до деталей на
+              кожному етапі.
             </p>
           </div>
           <Row className="g-4">
             <Col md={4}>
               <Card className="value-card">
-                <div className="icon-bubble"><FaFish /></div>
+                <div className="icon-bubble">
+                  <FaFish />
+                </div>
                 <h3>Різноманіття смаків</h3>
-                <p>У меню є роли, сети, поке, салати, супи, гарячі страви та напої.</p>
+                <p>
+                  У меню є роли, сети, поке, салати, супи, гарячі страви та
+                  напої.
+                </p>
               </Card>
             </Col>
             <Col md={4}>
               <Card className="value-card">
-                <div className="icon-bubble"><FaHeart /></div>
+                <div className="icon-bubble">
+                  <FaHeart />
+                </div>
                 <h3>Зручність замовлення</h3>
-                <p>Оберіть позиції в меню, додайте їх до кошика та підготуйте замовлення у кілька простих кроків.</p>
+                <p>
+                  Оберіть позиції в меню, додайте їх до кошика та підготуйте
+                  замовлення у кілька простих кроків.
+                </p>
               </Card>
             </Col>
             <Col md={4}>
               <Card className="value-card">
-                <div className="icon-bubble"><FaMapMarkerAlt /></div>
-                <h3>Ми у Чернігові</h3>
-                <p>Допоможемо перевірити можливість доставки за вашою адресою та повідомимо умови.</p>
+                <div className="icon-bubble">
+                  <FaMapMarkerAlt />
+                </div>
+                <h3>Ми у вашому місті</h3>
+                <p>
+                  Допоможемо перевірити можливість доставки за вашою адресою та
+                  повідомимо умови.
+                </p>
               </Card>
             </Col>
           </Row>
@@ -172,7 +198,8 @@ export default function About() {
             <div className="section-kicker">Як це працює</div>
             <h2 className="section-title">Від меню до вашого столу</h2>
             <p className="muted-copy mx-auto" style={{ maxWidth: 650 }}>
-              Чотири зрозумілі кроки — від вибору страв до узгодження доставки з менеджером.
+              Чотири зрозумілі кроки — від вибору страв до узгодження доставки з
+              менеджером.
             </p>
           </div>
           <Row className="g-3 steps-wrap">
@@ -195,17 +222,29 @@ export default function About() {
           <div className="about-contact">
             <Row className="align-items-center g-4">
               <Col lg={8}>
-                <div className="section-kicker">Будемо раді вашому замовленню</div>
-                <h2 className="section-title mb-2">Обирайте улюблене у Feast Sushi</h2>
+                <div className="section-kicker">
+                  Будемо раді вашому замовленню
+                </div>
+                <h2 className="section-title mb-2">
+                  Обирайте улюблене у Feast Sushi
+                </h2>
                 <p className="mb-0 muted-copy">
-                  Є питання щодо меню або доставки? Напишіть менеджеру — уточнимо деталі та допоможемо з оформленням.
+                  Є питання щодо меню або доставки? Напишіть менеджеру —
+                  уточнимо деталі та допоможемо з оформленням.
                 </p>
               </Col>
               <Col lg={4} className="d-flex flex-column gap-3">
-                <Button href="https://wa.me/380688744734" target="_blank" rel="noopener noreferrer" className="gold-btn">
+                <Button
+                  href="https://wa.me/380688744734"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gold-btn"
+                >
                   <FaWhatsapp className="me-2" /> Написати у WhatsApp
                 </Button>
-                <a href="tel:+380688744734"><FaPhoneAlt className="me-2" /> +38 (068) 874-47-34</a>
+                <a href="tel:+380688744734">
+                  <FaPhoneAlt className="me-2" /> +38 (068) 874-47-34
+                </a>
               </Col>
             </Row>
           </div>
