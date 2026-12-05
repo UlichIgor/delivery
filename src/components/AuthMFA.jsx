@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Card, Col, Container, Form, Row, Spinner } from "react-bootstrap";
 import { supabase } from "../lib/supabase";
 
 export default function AuthMFA({ onVerified, title = "Двофакторний захист Feast Sushi", description = "Підтвердіть вхід одноразовим кодом із застосунку-автентифікатора." }) {
+  const onVerifiedRef = useRef(onVerified);
+  useEffect(() => { onVerifiedRef.current = onVerified; }, [onVerified]);
   const [step, setStep] = useState("loading");
   const [factorId, setFactorId] = useState("");
   const [challengeId, setChallengeId] = useState("");
@@ -27,7 +29,7 @@ export default function AuthMFA({ onVerified, title = "Двофакторний 
         if (!active) return;
 
         if (aal?.currentLevel === "aal2" && aal?.nextLevel === "aal2") {
-          onVerified();
+          onVerifiedRef.current();
           return;
         }
 
@@ -66,7 +68,7 @@ export default function AuthMFA({ onVerified, title = "Двофакторний 
     };
     prepare();
     return () => { active = false; };
-  }, [onVerified]);
+  }, []);
 
   const verify = async (event) => {
     event.preventDefault();
@@ -86,7 +88,7 @@ export default function AuthMFA({ onVerified, title = "Двофакторний 
       const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       if (aalError) throw aalError;
       if (aal?.currentLevel !== "aal2") throw new Error("Другий фактор ще не підтверджено. Спробуйте ще раз.");
-      onVerified();
+      onVerifiedRef.current();
     } catch (e) {
       setError(e.message || "Неправильний або прострочений код.");
       setCode("");
