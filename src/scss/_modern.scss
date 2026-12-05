@@ -1349,3 +1349,127 @@ button.Poster__btn.btn-light:hover {
     transition: none;
   }
 }
+
+
+/* FEAST SUSHI — unified warm-gold accent */
+:root {
+  --fs-accent: #b58a4b;
+  --fs-accent-bright: #d0aa70;
+  --fs-gold: #b58a4b;
+  --fs-gold-soft: rgba(181, 138, 75, 0.22);
+}
+
+/* Brand links and interactive text */
+a,
+a:visited {
+  text-decoration-color: rgba(181, 138, 75, 0.55);
+}
+a:hover,
+a:focus-visible {
+  color: #d0aa70;
+  text-decoration-color: #b58a4b;
+}
+.site-navbar .navbar-nav .nav-link:hover,
+.site-navbar .navbar-nav .nav-link:focus,
+.site-navbar .navbar-nav .Phone,
+.site-navbar .Circle__box,
+.site-navbar .Circle__box:hover,
+.site-navbar .Shop.active,
+.menu-toolbar__eyebrow,
+.menu-toolbar__count strong,
+.main.main .item__footer strong,
+.feast-about .about-contact a:not(.btn),
+.feast-reviews .review-kicker,
+.feast-reviews .section-kicker,
+.feast-reviews .review-title span {
+  color: #b58a4b !important;
+}
+
+/* All primary, secondary and form action buttons use the same accent */
+button,
+.btn,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.Poster__btn.btn-light,
+.main.main .item .item__btn,
+.feast-reviews .gold-submit,
+.feast-about .gold-btn,
+.btn-dark,
+.btn-dark:active {
+  border-color: #b58a4b !important;
+  background-color: #b58a4b !important;
+  color: #17140f !important;
+}
+button:hover,
+button:focus-visible,
+.btn:hover,
+.btn:focus-visible,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+.Poster__btn.btn-light:hover,
+.main.main .item .item__btn:hover,
+.main.main .item .item__btn:focus-visible,
+.feast-reviews .gold-submit:hover,
+.feast-about .gold-btn:hover,
+.btn-dark:hover {
+  border-color: #d0aa70 !important;
+  background-color: #d0aa70 !important;
+  color: #17140f !important;
+}
+.main.main .item .item__btn.is-in-cart,
+.main.main .item .item__btn.is-in-cart:hover,
+.main.main .item .item__btn.is-in-cart:focus-visible {
+  border-color: #b58a4b !important;
+  background: #b58a4b !important;
+  color: #17140f !important;
+}
+.form-control:focus,
+.form-select:focus,
+.menu-search input:focus {
+  border-color: #b58a4b !important;
+  box-shadow: 0 0 0 0.18rem rgba(181, 138, 75, 0.2) !important;
+}
+
+/* Social network links and their icon artwork */
+.footerFirst__content_icons .iconsLink {
+  border: 1px solid rgba(181, 138, 75, 0.55);
+  border-radius: 50%;
+  background: rgba(181, 138, 75, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.footerFirst__content_icons .iconsLink img {
+  filter: sepia(1) saturate(1.8) hue-rotate(350deg) brightness(1.08);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.footerFirst__content_icons .iconsLink:hover,
+.footerFirst__content_icons .iconsLink:focus-visible {
+  border-color: #b58a4b;
+  background: rgba(181, 138, 75, 0.2);
+  transform: translateY(-3px);
+}
+.footerFirst__content_icons .iconsLink:hover img,
+.footerFirst__content_icons .iconsLink:focus-visible img {
+  filter: sepia(1) saturate(2.2) hue-rotate(350deg) brightness(1.22);
+}
+.footerFirst__content_title h5 {
+  color: #b58a4b !important;
+}
+.footerBotom a,
+.footerBotom__autor a,
+.footerBotom__date a {
+  color: #b58a4b !important;
+}
+.footerBotom a:hover,
+.footerBotom__autor a:hover,
+.footerBotom__date a:hover {
+  color: #d0aa70 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footerFirst__content_icons .iconsLink,
+  .footerFirst__content_icons .iconsLink img {
+    transition: none;
+  }
+}
