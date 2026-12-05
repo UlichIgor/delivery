@@ -81,11 +81,13 @@ export async function updateAdminOrderStatus(orderId, status) {
 }
 
 
-export async function getBuyerOrderHistory() {
+export async function getBuyerOrderHistory(userId) {
   if (!supabase) throw new Error("Supabase ще не налаштовано.");
+  if (!userId) throw new Error("Потрібно увійти до кабінету покупця.");
   const { data, error } = await supabase
     .from("orders")
     .select("id,created_at,status,total,delivery_address,notes,customer_name,customer_phone,items:order_items(id,product_title,unit_price,quantity,line_total)")
+    .eq("user_id", userId)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data || [];
