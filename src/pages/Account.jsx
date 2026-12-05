@@ -42,8 +42,10 @@ export default function Account() {
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
 
+  useEffect(() => { setMfaVerified(false); }, [session?.user?.id]);
+
   const refreshOrders = useCallback(async () => {
-    if (!session) return;
+    if (!session?.user?.id || !mfaVerified) return;
     setLoading(true); setError("");
     try { setOrders(await getBuyerOrderHistory(session.user.id)); }
     catch (e) { setError(e.message || "Не вдалося завантажити історію замовлень."); }
@@ -132,7 +134,9 @@ export default function Account() {
     </Container>
   );
 
-  if (session && !mfaVerified) return <AuthMFA onVerified={() => setMfaVerified(true)} title="Захист кабінету покупця" description="Підтвердіть вхід кодом із вашого застосунку-автентифікатора. Це обов’язковий другий етап входу." />;\n\n  if (!session) return (
+  if (session && !mfaVerified) return <AuthMFA onVerified={() => setMfaVerified(true)} title="Захист кабінету покупця" description="Підтвердіть вхід кодом із вашого застосунку-автентифікатора. Це обов’язковий другий етап входу." />;
+
+  if (!session) return (
     <Container className="py-5">
       <Row className="justify-content-center"><Col xs={12} md={7} lg={5}>
         <Card><Card.Body className="p-4 p-md-5">
