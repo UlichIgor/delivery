@@ -1,6 +1,7 @@
 /* eslint-disable no-undef */
 // eslint-disable-next-line no-unused-vars
 import React from "react";
+import aboutImage from "../images/uboutfon-images.png";
 import { Button, Card, Col, Container, Row } from "react-bootstrap";
 import {
   FaFish,
@@ -144,13 +145,16 @@ export default function About() {
               <div className="rounded-4 overflow-hidden shadow-lg">
                 <img
                   // eslint-disable-next-line no-undef
-                  src={`${process.env.PUBLIC_URL}/images/uboutfon-images.png`}
+                  src={aboutImage}
                   alt="Асорті суші та ролів"
                   className="w-100"
                   style={{
                     display: "block",
+                    width: "100%",
                     minHeight: 300,
-                    objectFit: "cover",
+                    maxHeight: 520,
+                    objectFit: "contain",
+                    background: "transparent",
                   }}
                   loading="lazy"
                 />
