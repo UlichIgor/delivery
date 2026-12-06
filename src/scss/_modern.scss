@@ -284,7 +284,9 @@ button.Poster__btn.btn-light:hover {
   color: rgba(255, 255, 255, 0.7);
 }
 .footerBotom__date {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--fs-accent-bright) !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .mobile-app-nav {
