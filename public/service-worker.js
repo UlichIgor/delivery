@@ -1,5 +1,5 @@
 /* Feast Sushi PWA service worker — increment CACHE_VERSION on every release. */
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const CACHE_NAME = `feast-sushi-${CACHE_VERSION}`;
 const BASE = "/delivery/";
 const APP_SHELL = [
