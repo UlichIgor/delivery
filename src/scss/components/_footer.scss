@@ -14,9 +14,6 @@ footer.footer {
 .footerFirst img {
   position: absolute;
   display: block;
-
-
-  
 }
 
 @include media-breakpoint-down(sm) {
@@ -48,11 +45,11 @@ footer.footer {
 }
 .footerFirst__content_icons .iconsLink {
   display: flex;
-  flex: 0 0 44px;
+  flex: 2 0 60px;
   align-items: center;
   justify-content: center;
   width: 44px;
-  height: 44px;
+  height: 60px;
 }
 .footerFirst__content_icons img {
   display: block;
