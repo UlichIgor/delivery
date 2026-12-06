@@ -46,8 +46,9 @@ export default function About() {
     <main className="feast-about">
       <style>{`
         .feast-about { color: #f7f4ef; background: #111; overflow: hidden; }
-        .feast-about .about-hero { position: relative; min-height: 440px; display: flex; align-items: center; background: linear-gradient
-        (90deg, rgba(8,8,8,.94), rgba(8,8,8,.72), rgba(8,8,8,.25)), url("${process.env.PUBLIC_URL}/images/poster1.webp") center/cover; }
+        .feast-about .about-hero { position: relative; min-height: 440px; display: flex; align-items: center; overflow: hidden; background: #080808; }
+        .feast-about .about-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        .feast-about .about-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,8,.88), rgba(8,8,8,.62), rgba(8,8,8,.42)); }
         .feast-about .hero-copy { max-width: 720px; padding: 76px 0; animation: feast-rise .8s ease both; }
         .feast-about .eyebrow { color: #d9a441; letter-spacing: .22em; text-transform: uppercase; font-size: .78rem; font-weight: 700; }
         .feast-about h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.02; font-weight: 800; margin: 18px 0; }
@@ -93,6 +94,19 @@ export default function About() {
       `}</style>
 
       <section className="about-hero">
+        <video
+          className="about-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster="https://images.pexels.com/videos/7172265/free-video-7172265.jpg?auto=compress&cs=tinysrgb&w=1600"
+          aria-hidden="true"
+        >
+          <source src="https://www.pexels.com/download/video/7172265/" type="video/mp4" />
+        </video>
+        <div className="about-hero-shade" aria-hidden="true" />
         <Container className="position-relative">
           <div className="hero-copy">
             <div className="eyebrow">· Feast Sushi ·</div>
