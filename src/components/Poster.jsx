@@ -17,8 +17,8 @@ function Poster() {
         <Carousel.Item>
           <Image
             className="d-block w-100"
-            src="https://images.pexels.com/photos/10692490/pexels-photo-10692490.jpeg?cs=srgb&dl=pexels-yang-hao-155871170-10692490.jpg&fm=jpg"
-            alt="Свіжі роли з лососем на тарілці"
+            src={`${process.env.PUBLIC_URL}/images/poster1.webp`}
+            alt="Роли з лососем на чорній тарілці"
           />
           <Carousel.Caption className="PosterBlock">
             <div className="Poster__title">
