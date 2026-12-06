@@ -1653,3 +1653,30 @@ button:focus-visible,
   color: #c5d2c8 !important;
   filter: drop-shadow(0 0 5px rgba(197, 210, 200, 0.48));
 }
+
+
+/* Contact page: highlight the order phone and WhatsApp manager action */
+.contact-page .contact-order-phone,
+.contact-page .contact-whatsapp-link {
+  color: var(--fs-pearl-green-light) !important;
+  font-weight: 800;
+  text-decoration: none !important;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.contact-page .contact-order-phone {
+  font-size: 1.08rem;
+  letter-spacing: 0.025em;
+}
+.contact-page .contact-whatsapp-link {
+  display: inline-block;
+  font-size: 1rem;
+}
+.contact-page .contact-order-phone:hover,
+.contact-page .contact-order-phone:focus-visible,
+.contact-page .contact-whatsapp-link:hover,
+.contact-page .contact-whatsapp-link:focus-visible {
+  color: #dfbd83 !important;
+  text-shadow: 0 0 12px rgba(197, 210, 200, 0.28);
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
