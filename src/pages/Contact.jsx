@@ -57,28 +57,28 @@ export default function Contact() {
               <Card.Body className="p-4 p-md-5">
                 <h3 className="h4 fw-bold mb-4">Як з нами зв’язатися</h3>
                 <div className="d-flex gap-3 mb-4">
-                  <div className="text-danger fs-4"><FaPhoneAlt /></div>
+                  <div className="contact-method-icon fs-4"><FaPhoneAlt /></div>
                   <div><div className="fw-semibold">Телефон для замовлень</div>
                     <a className="text-decoration-none contact-order-phone" href={"tel:" + settings.phone}>{settings.phone}</a>
                     <div className="small text-muted">Зателефонуйте менеджеру</div>
                   </div>
                 </div>
                 <div className="d-flex gap-3 mb-4">
-                  <div className="text-success fs-4"><FaWhatsapp /></div>
+                  <div className="contact-method-icon fs-4"><FaWhatsapp /></div>
                   <div><div className="fw-semibold">WhatsApp</div>
                     <a className="text-decoration-none contact-whatsapp-link" href={"https://wa.me/" + managerPhone} target="_blank" rel="noreferrer">Написати менеджеру</a>
                     <div className="small text-muted">Замовлення та консультації</div>
                   </div>
                 </div>
                 <div className="d-flex gap-3 mb-4">
-                  <div className="text-danger fs-4"><FaMapMarkerAlt /></div>
+                  <div className="contact-method-icon fs-4"><FaMapMarkerAlt /></div>
                   <div><div className="fw-semibold">Місто</div>
                     <div>{settings.city || "Чернігів"}, Україна</div>
                     <div className="small text-muted">Уточніть адресу доставки у менеджера</div>
                   </div>
                 </div>
                 <div className="d-flex gap-3">
-                  <div className="text-danger fs-4"><FaClock /></div>
+                  <div className="contact-method-icon fs-4"><FaClock /></div>
                   <div><div className="fw-semibold">Графік роботи</div>
                     <div>{hours || "Актуальний графік уточнюйте у менеджера"}</div>
                   </div>
