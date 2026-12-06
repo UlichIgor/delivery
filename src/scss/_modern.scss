@@ -1583,6 +1583,21 @@ button:focus-visible,
 }
 
 
+/* Footer social icons group occupies 25% of the footer content row */
+.footerFirst__content_icons {
+  flex: 0 0 25% !important;
+  width: 25% !important;
+  max-width: 25% !important;
+}
+
+@media (max-width: 767.98px) {
+  .footerFirst__content_icons {
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
 /* Footer social controls use the same 60×60 control size as the header cart */
 .footerFirst__content_icons .iconsLink {
   flex: 0 0 60px !important;
