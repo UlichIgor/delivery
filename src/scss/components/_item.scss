@@ -102,9 +102,9 @@ main.main {
 
 .main.main {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   align-items: stretch;
-  justify-content: initial;
+  justify-content: center;
   padding-top: 16px;
 }
 
@@ -213,6 +213,12 @@ main.main {
     gap: 10px;
   }
 
+  .main.main > .item:only-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+
   .item {
     padding: 9px;
   }
@@ -245,6 +251,10 @@ main.main {
 @media (max-width: 360px) {
   .main.main {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main.main > .item:only-child {
+    width: 100%;
   }
 
   .item__footer {
