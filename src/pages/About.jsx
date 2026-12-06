@@ -88,10 +88,8 @@ export default function About() {
           transition: none !important;
           scroll-behavior: auto !important;
         }
-        .feast-about .value-card:hover,
-        .feast-about .step-card:hover,
-        .feast-about .hero-copy,
-      `}</style>
+        /* The About page intentionally has no hover or entrance animation. */
+`}</style>
 
       <section className="about-hero">
         <video
