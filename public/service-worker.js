@@ -1,6 +1,6 @@
-const CACHE_NAME = "feast-sushi-shell-v1";
+const CACHE_NAME = "feast-sushi-shell-v2";
 const BASE = "/delivery/";
-const SHELL = [BASE, BASE + "index.html", BASE + "manifest.json", BASE + "favicon.ico"];
+const SHELL = [BASE, BASE + "index.html", BASE + "manifest.json", BASE + "favicon.ico", BASE + "icons/icon-192.svg", BASE + "icons/icon-512.svg"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
