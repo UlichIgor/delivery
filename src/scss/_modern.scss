@@ -1732,3 +1732,322 @@ button:focus-visible,
     background: none !important;
   }
 }
+
+
+/* Final approved Feast Sushi visual tokens: black, signature gold and pearl */
+:root {
+  --fs-ink: #11100f;
+  --fs-ink-soft: #211e1a;
+  --fs-accent: #b58a4b;
+  --fs-accent-bright: #e8d9df;
+  --fs-pearl: #e8d9df;
+  --fs-pearl-muted: #d6c8ce;
+  --fs-gold: #b58a4b;
+  --fs-paper: #11100f;
+  --fs-card: #211e1a;
+  --fs-muted: #c9c0c2;
+  --fs-pearl-soft: rgba(232, 217, 223, 0.16);
+}
+
+/* Hero text beneath the title: smaller, lighter and pearl-toned */
+.Poster__descr p {
+  max-width: 540px;
+  color: var(--fs-pearl) !important;
+  font-size: clamp(0.82rem, 1.15vw, 1.02rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.005em;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* Consistent headings and supporting copy across the public pages */
+.menu-toolbar__eyebrow,
+.feast-about .eyebrow,
+.feast-about .section-kicker {
+  color: var(--fs-gold) !important;
+}
+.menu-toolbar__heading h1,
+.feast-about .section-title,
+.feast-reviews .review-title {
+  color: #f7f2ed !important;
+}
+.menu-toolbar__description,
+.menu-toolbar__count,
+.feast-about .muted-copy,
+.feast-about .value-card p,
+.feast-about .step-card p,
+.feast-about .about-band p,
+.feast-reviews .review-intro,
+.feast-reviews .review-note {
+  color: #c9c0c2 !important;
+}
+.feast-about .hero-copy p {
+  color: var(--fs-pearl) !important;
+  font-size: clamp(0.92rem, 1.15vw, 1.04rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+.feast-about h1 span,
+.feast-about .step-icon,
+.feast-about .icon-bubble {
+  color: var(--fs-pearl) !important;
+}
+.feast-about .about-contact a:not(.btn),
+.contact-page .contact-order-phone,
+.contact-page .contact-whatsapp-link,
+.contact-page .contact-method-icon {
+  color: var(--fs-pearl) !important;
+}
+
+/* Consistent gold controls, pearl focus rings and readable keyboard focus */
+button:focus-visible,
+a:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--fs-pearl) !important;
+  outline-offset: 3px;
+}
+.form-control:focus,
+.form-select:focus,
+.menu-search input:focus {
+  border-color: var(--fs-pearl) !important;
+  box-shadow: 0 0 0 0.18rem var(--fs-pearl-soft) !important;
+}
+.site-navbar .navbar-nav .nav-link:hover,
+.site-navbar .navbar-nav .nav-link:focus-visible,
+.footerBotom a:hover,
+.footerBotom__autor a:hover,
+.footerBotom__date a:hover {
+  color: var(--fs-pearl) !important;
+}
+
+/* Keep the dark-and-gold palette consistent on narrow screens */
+@media (max-width: 767.98px) {
+  .Poster__descr p {
+    font-size: clamp(0.78rem, 3.2vw, 0.92rem) !important;
+    line-height: 1.4 !important;
+  }
+  .feast-about .hero-copy p {
+    font-size: 0.94rem !important;
+  }
+}
+
+
+/* FEAST SUSHI — restrained glossy editorial finish.
+   Preserve the established black / gold / pearl identity and page structure. */
+:root {
+  --fs-pearl-sheen: linear-gradient(
+    112deg,
+    #f4eaf0 0%,
+    #d8c6d0 24%,
+    #fff8fb 48%,
+    #cbb8c4 72%,
+    #eee2e8 100%
+  );
+  --fs-hairline: rgba(232, 217, 223, 0.2);
+  --fs-gold-hairline: rgba(181, 138, 75, 0.34);
+  --fs-editorial-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+}
+
+/* Editorial hierarchy: confident headlines, quieter supporting copy. */
+.Poster__title h2,
+.Poster__title h3,
+.menu-toolbar__heading h1,
+.feast-about h1,
+.feast-about .section-title,
+.feast-reviews .review-title {
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+
+.Poster__title h2,
+.Poster__title h3,
+.feast-about h1 {
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+.Poster__descr p,
+.feast-about .hero-copy p,
+.feast-about .muted-copy,
+.feast-reviews .review-intro,
+.feast-reviews .review-note {
+  text-wrap: pretty;
+}
+
+/* Pearl details have a soft satin sheen, never a loud metallic effect. */
+.Poster__title h2 span,
+.feast-about h1 span,
+.feast-about .section-kicker,
+.feast-about .eyebrow,
+.contact-page h1 span,
+.contact-page h2 span {
+  background: var(--fs-pearl-sheen);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* Fine editorial rules create structure without changing the layout. */
+.menu-toolbar__heading,
+.feast-about .text-center:has(.section-kicker),
+.feast-reviews .review-title {
+  position: relative;
+}
+
+.menu-toolbar__heading::after,
+.feast-about .text-center:has(.section-kicker)::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, var(--fs-pearl), transparent);
+  opacity: 0.78;
+}
+
+.menu-toolbar__eyebrow,
+.feast-about .eyebrow,
+.feast-about .section-kicker {
+  letter-spacing: 0.2em !important;
+  font-size: 0.68rem !important;
+  font-weight: 700;
+}
+
+/* Food cards: gallery-like framing, quiet borders and refined depth. */
+.main.main .item {
+  border-color: rgba(232, 217, 223, 0.16) !important;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+}
+
+.main.main .item .item__image {
+  border: 1px solid rgba(232, 217, 223, 0.09);
+  border-radius: 12px !important;
+}
+
+.main.main .item__content h2 {
+  font-size: clamp(0.98rem, 1.15vw, 1.14rem);
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+}
+
+.main.main .item__content p {
+  color: #cfc6c8 !important;
+  line-height: 1.58;
+}
+
+.main.main .item__footer strong {
+  color: var(--fs-pearl) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons retain the signature gold, with a pearl edge and polished finish. */
+.Poster button.Poster__btn,
+.main.main .item .item__btn,
+.feast-about .gold-btn,
+.contact-page .btn {
+  border: 1px solid rgba(232, 217, 223, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 22px rgba(0, 0, 0, 0.22) !important;
+  letter-spacing: 0.075em;
+}
+
+.Poster button.Poster__btn:hover,
+.main.main .item .item__btn:hover,
+.feast-about .gold-btn:hover,
+.contact-page .btn:hover {
+  background: linear-gradient(110deg, #d0aa70 0%, #e8d9df 100%) !important;
+  border-color: #f4eaf0 !important;
+}
+
+/* About and reviews: elegant panel edges, unchanged content and behavior. */
+.feast-about .value-card,
+.feast-about .step-card,
+.feast-about .about-contact,
+.feast-reviews .review-card,
+.feast-reviews .benefit {
+  border-color: var(--fs-hairline) !important;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+}
+
+.feast-about .icon-bubble,
+.feast-about .step-icon {
+  color: var(--fs-pearl) !important;
+}
+
+.feast-about .about-band {
+  border-top-color: var(--fs-gold-hairline) !important;
+  border-bottom-color: var(--fs-gold-hairline) !important;
+}
+
+/* Contact details: pearl emphasis remains clear against the dark canvas. */
+.contact-page .contact-order-phone,
+.contact-page .contact-whatsapp-link,
+.contact-page .contact-method-icon {
+  color: var(--fs-pearl) !important;
+  text-shadow: 0 0 18px rgba(232, 217, 223, 0.1);
+}
+
+/* Mobile editorial rhythm: keep controls spacious and type comfortably legible. */
+@media (max-width: 767.98px) {
+  .Poster__title h2 {
+    letter-spacing: -0.025em;
+  }
+
+  .Poster__descr p {
+    max-width: 34ch;
+    line-height: 1.48 !important;
+  }
+
+  .menu-toolbar__heading::after,
+  .feast-about .text-center:has(.section-kicker)::after {
+    margin-top: 14px;
+  }
+
+  .main.main .item__content h2 {
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+}
+
+/* Keep the About page intentionally still, as previously requested. */
+.feast-about *,
+.feast-about *::before,
+.feast-about *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+
+/* Pale purple supporting text on Contacts and closing rows of admin tables. */
+:root {
+  --fs-pale-purple: #d8c6d8;
+}
+
+.contact-page .contact-intro {
+  color: var(--fs-pale-purple) !important;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.012em;
+}
+
+.contact-page .contact-disclaimer {
+  color: var(--fs-pale-purple) !important;
+  opacity: 0.9;
+}
+
+/* Give the final row of each admin data table the same soft purple accent. */
+.admin-orders-card .table tbody tr:last-child > * {
+  color: var(--fs-pale-purple) !important;
+}
+
+.admin-orders-card .table tbody tr:last-child a {
+  color: var(--fs-pale-purple) !important;
+}
