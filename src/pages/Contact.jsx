@@ -46,7 +46,7 @@ export default function Contact() {
         <div className="text-center mb-5">
           <p className="text-uppercase fw-bold mb-2" style={{ color: "#FDC45C" }}>Feast Sushi</p>
           <h1 className="fw-bold"><em>Контакти</em></h1>
-          <p className="text-muted mx-auto" style={{ maxWidth: 620 }}>
+          <p className="contact-intro mx-auto" style={{ maxWidth: 620 }}>
             Ми на зв’язку та готові допомогти з вибором страв, оформленням замовлення
             або відповідями на ваші запитання.
           </p>
@@ -125,7 +125,7 @@ export default function Contact() {
             </Card>
           </Col>
         </Row>
-        <p className="text-center text-muted small mt-4 mb-0">
+        <p className="contact-intro contact-disclaimer text-center small mt-4 mb-0">
           Натискаючи «Надіслати повідомлення», ви перейдете до WhatsApp для відправлення звернення менеджеру.
         </p>
       </Container>
