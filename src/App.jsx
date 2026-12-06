@@ -1,6 +1,7 @@
 import React from "react";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 import Header from "./components/Header";
+import InstallAppButton from "./components/InstallAppButton";
 import Items from "./components/Items";
 import Footer from "./components/Footer";
 import Categories from "./components/Categories";
@@ -351,6 +352,7 @@ class App extends React.Component {
           onChangeAmount={this.changeOrderAmount}
           onClear={this.clearOrder}
         />
+        <InstallAppButton />
         <Switch>
           <Route
             exact
