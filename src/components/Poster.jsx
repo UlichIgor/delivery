@@ -41,9 +41,9 @@ function Poster() {
             alt="Пепероні-піца з розплавленим сиром — фото Husien Bisky, Pexels"
           />
           <Carousel.Caption className="PosterBlock">
-            <div className="Poster__title"><h3>Гранд Філадельфія</h3></div>
+            <div className="Poster__title"><h3>М’ясна піца з пепероні</h3></div>
             <div className="Poster__descr">
-              <p>Обирайте роли, сети та інші улюблені страви</p>
+              <p>Соковита начинка, розплавлений сир та золотиста скоринка</p>
             </div>
             <Button className="Poster__btn" variant="light" onClick={scrollToMenu}>
               Переглянути меню
