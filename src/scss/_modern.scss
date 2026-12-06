@@ -1680,3 +1680,21 @@ button:focus-visible,
   text-decoration: underline !important;
   text-underline-offset: 4px;
 }
+
+
+/* Contact page: use the pearl-sage accent for all contact method icons */
+.contact-page .contact-method-icon {
+  color: var(--fs-pearl-green-light) !important;
+  display: inline-flex;
+  align-items: flex-start;
+  transition: color 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+.contact-page .contact-method-icon svg {
+  color: inherit;
+  fill: currentColor;
+}
+.contact-page .contact-method-icon:hover {
+  color: #dfbd83 !important;
+  filter: drop-shadow(0 0 7px rgba(197, 210, 200, 0.3));
+  transform: translateY(-1px);
+}
