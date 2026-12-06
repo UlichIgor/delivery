@@ -3,6 +3,22 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Card, Col, Container, Form, Row, Spinner } from "react-bootstrap";
 import { supabase } from "../lib/supabase";
 
+const getQrImageSrc = (value) => {
+  if (!value || typeof value !== "string") return "";
+  const trimmed = value.trim();
+  // Supabase may already return a complete data URI. Do not encode it a second time.
+  if (/^data:image\\/(svg\\+xml|png);/i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith("<svg")) {
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(trimmed)}`;
+  }
+  // Handle an SVG payload returned without the outer data-URI prefix.
+  if (trimmed.includes("<svg")) {
+    const svg = trimmed.slice(trimmed.indexOf("<svg"));
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+  return "";
+};
+
 export default function AuthMFA({ onVerified, title = "Двофакторний захист Feast Sushi", description = "Підтвердіть вхід одноразовим кодом із застосунку-автентифікатора." }) {
   const onVerifiedRef = useRef(onVerified);
   useEffect(() => { onVerifiedRef.current = onVerified; }, [onVerified]);
@@ -147,7 +163,7 @@ export default function AuthMFA({ onVerified, title = "Двофакторний 
                   {step === "enroll" ? (
                     <>
                       <Alert variant="info">Це перше налаштування 2FA. Відскануйте QR-код у Google Authenticator, Microsoft Authenticator або 1Password. Після цього введіть код із застосунку.</Alert>
-                      {qrCode && <div className="text-center my-3"><img alt="QR-код для двофакторної авторизації" src={`data:image/svg+xml;utf8,${encodeURIComponent(qrCode)}`} style={{ width: "min(240px, 100%)", height: "auto", background: "#fff", padding: 12, borderRadius: 8 }} /></div>}
+                      {getQrImageSrc(qrCode) ? <div className="text-center my-3"><img alt="QR-код для двофакторної авторизації" src={getQrImageSrc(qrCode)} onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ display: "inline-block", width: "min(260px, 100%)", height: "auto", minHeight: 180, objectFit: "contain", background: "#fff", padding: 14, borderRadius: 10, border: "1px solid #ddd" }} /></div> : <Alert variant="warning">QR-код не вдалося відобразити. Скористайтеся ключем нижче для ручного додавання Feast Sushi до застосунку автентифікації.</Alert>}
                       {secret && <Form.Group className="mb-3"><Form.Label>Ключ для ручного введення</Form.Label><Form.Control readOnly value={secret} onFocus={(e) => e.target.select()} /><Form.Text muted>Не передавайте цей ключ іншим людям.</Form.Text></Form.Group>}
                     </>
                   ) : (
