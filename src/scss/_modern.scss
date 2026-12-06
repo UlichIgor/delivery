@@ -1581,3 +1581,51 @@ button:focus-visible,
 .footerBotom__date a:hover {
   color: var(--fs-pearl-green) !important;
 }
+
+
+/* Footer social controls match the compact header cart button */
+.footerFirst__content_icons .iconsLink {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 60px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(181, 138, 75, 0.42) !important;
+  border-radius: 14px !important;
+  background: #17140f !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+.footerFirst__content_icons .iconsLink img {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) saturate(100%)
+    invert(72%) sepia(22%) saturate(770%) hue-rotate(358deg) brightness(91%) contrast(86%) !important;
+  transition: filter 0.22s ease !important;
+}
+.footerFirst__content_icons .iconsLink:hover,
+.footerFirst__content_icons .iconsLink:focus-visible {
+  background: #17140f !important;
+  border-color: #a9bcae !important;
+  box-shadow: 0 0 0 2px rgba(169, 188, 174, 0.14) !important;
+}
+.footerFirst__content_icons .iconsLink:hover img,
+.footerFirst__content_icons .iconsLink:focus-visible img {
+  filter: grayscale(1) brightness(0) saturate(100%)
+    invert(82%) sepia(10%) saturate(340%) hue-rotate(82deg) brightness(104%) contrast(91%) !important;
+}
+.site-navbar .Circle__box:hover,
+.site-navbar .Circle__box:focus-visible {
+  background: #090806 !important;
+  border-color: #a9bcae !important;
+  color: #c5d2c8 !important;
+  box-shadow: 0 0 0 3px rgba(169, 188, 174, 0.16),
+    0 5px 18px rgba(0, 0, 0, 0.42) !important;
+}
+.site-navbar .Circle__box:hover .Shop,
+.site-navbar .Circle__box:focus-visible .Shop {
+  color: #c5d2c8 !important;
+  filter: drop-shadow(0 0 5px rgba(197, 210, 200, 0.48));
+}
