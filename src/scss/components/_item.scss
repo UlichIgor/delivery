@@ -108,6 +108,13 @@ main.main {
   padding-top: 16px;
 }
 
+/* Keep a category with a single card compact and centered, like the other cards. */
+.main.main > .item:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 320px);
+  justify-self: center;
+}
+
 .item {
   display: flex;
   flex-direction: column;
