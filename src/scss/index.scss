@@ -42,11 +42,6 @@ body{
 
 
 
-
-
-
-
-
 @import'fonts';
 
 *,
@@ -299,3 +294,14 @@ a.Phone.nav-link {
 }
 
 @import 'modern';
+
+/* Final menu image treatment: keep the full dish visible in a dark, square-edged frame. */
+main.main .item .item__image {
+  aspect-ratio: 1.22 / 1 !important;
+  background: #171614 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+  transition: transform .55s cubic-bezier(.2, .7, .2, 1), filter .35s ease !important;
+  width: 100% !important;
+}
