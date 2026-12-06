@@ -144,7 +144,7 @@ export default function About() {
               <div className="rounded-4 overflow-hidden shadow-lg">
                 <img
                   // eslint-disable-next-line no-undef
-                  src={`${process.env.PUBLIC_URL}/images/grand-set-filadelfii.webp`}
+                  src={`${process.env.PUBLIC_URL}/images/about-sushi-rolls.jpg`}
                   alt="Асорті суші та ролів"
                   className="w-100"
                   style={{
