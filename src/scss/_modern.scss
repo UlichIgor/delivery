@@ -1583,10 +1583,11 @@ button:focus-visible,
 }
 
 
-/* Footer social controls match the compact header cart button */
+/* Footer social controls use the same 60×60 control size as the header cart */
 .footerFirst__content_icons .iconsLink {
-  flex: 2 0 60px !important;
-  width: 44px !important;
+  flex: 0 0 60px !important;
+  width: 60px !important;
+  min-width: 60px !important;
   height: 60px !important;
   display: inline-flex;
   align-items: center;
