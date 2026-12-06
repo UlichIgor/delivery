@@ -80,6 +80,20 @@ export default function About() {
         @keyframes feast-float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-17px) rotate(5deg); } }
         @media (max-width: 767px) { .feast-about .about-hero { min-height: 420px; background-position: 58% center; } .feast-about .about-section { padding: 54px 0; } .feast-about .floating-sushi { right: 5%; bottom: 4%; opacity: .25; } .feast-about .about-contact { padding: 25px; } }
         @media (prefers-reduced-motion: reduce) { .feast-about *, .feast-about *::before, .feast-about *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+        /* About page: disable all motion and hover animations */
+        .feast-about *,
+        .feast-about *::before,
+        .feast-about *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        .feast-about .value-card:hover,
+        .feast-about .step-card:hover,
+        .feast-about .hero-copy,
+        .feast-about .floating-sushi {
+          transform: none !important;
+        }
       `}</style>
 
       <section className="about-hero">
