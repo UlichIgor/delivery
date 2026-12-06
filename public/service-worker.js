@@ -1,5 +1,5 @@
 /* Feast Sushi PWA service worker — increment CACHE_VERSION on every release. */
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const CACHE_NAME = `feast-sushi-${CACHE_VERSION}`;
 const BASE = "/delivery/";
 const APP_SHELL = [
@@ -8,7 +8,8 @@ const APP_SHELL = [
   BASE + "manifest.json",
   BASE + "favicon.ico",
   BASE + "icons/icon-192.svg",
-  BASE + "icons/icon-512.svg"
+  BASE + "icons/icon-512.svg",
+  BASE + "icons/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
