@@ -73,12 +73,11 @@ export default function About() {
         .feast-about .step-card:nth-child(4) { animation-delay: .3s; }
         .feast-about .about-band { background: linear-gradient(115deg,#292116,#171512 70%); border-top: 1px solid #4a3920; border-bottom: 1px solid #4a3920; }
         .feast-about .about-band p { color: #d1c9bb; line-height: 1.8; }
-        .feast-about .floating-sushi { position: absolute; right: 9%; bottom: 13%; font-size: clamp(3rem, 7vw, 6rem); opacity: .8; animation: feast-float 4s ease-in-out infinite; filter: drop-shadow(0 12px 20px rgba(0,0,0,.4)); }
         .feast-about .about-contact { padding: 38px; border-radius: 22px; border: 1px solid #514128; background: radial-gradient(circle at top right,rgba(217,164,65,.16),transparent 45%),#1b1a17; }
         .feast-about .about-contact a:not(.btn) { color: #e2ad4f; text-decoration: none; }
         @keyframes feast-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes feast-float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-17px) rotate(5deg); } }
-        @media (max-width: 767px) { .feast-about .about-hero { min-height: 420px; background-position: 58% center; } .feast-about .about-section { padding: 54px 0; } .feast-about .floating-sushi { right: 5%; bottom: 4%; opacity: .25; } .feast-about .about-contact { padding: 25px; } }
+        @media (max-width: 767px) { .feast-about .about-hero { min-height: 420px; background-position: 58% center; } .feast-about .about-section { padding: 54px 0; } .feast-about .about-contact { padding: 25px; } }
         @media (prefers-reduced-motion: reduce) { .feast-about *, .feast-about *::before, .feast-about *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
         /* About page: disable all motion and hover animations */
         .feast-about *,
@@ -91,9 +90,6 @@ export default function About() {
         .feast-about .value-card:hover,
         .feast-about .step-card:hover,
         .feast-about .hero-copy,
-        .feast-about .floating-sushi {
-          transform: none !important;
-        }
       `}</style>
 
       <section className="about-hero">
@@ -111,10 +107,7 @@ export default function About() {
               Переглянути меню
             </Button>
           </div>
-          <div className="floating-sushi" aria-hidden="true">
-            🍣
-          </div>
-        </Container>
+</Container>
       </section>
 
       <section className="about-section">
