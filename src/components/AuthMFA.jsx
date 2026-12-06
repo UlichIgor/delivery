@@ -7,7 +7,7 @@ const getQrImageSrc = (value) => {
   if (!value || typeof value !== "string") return "";
   const trimmed = value.trim();
   // Supabase may already return a complete data URI. Do not encode it a second time.
-  if (/^data:image\\/(svg\\+xml|png);/i.test(trimmed)) return trimmed;
+  if (/^data:image\/(svg\+xml|png);/i.test(trimmed)) return trimmed;
   if (trimmed.startsWith("<svg")) {
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(trimmed)}`;
   }
