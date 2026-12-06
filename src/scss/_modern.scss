@@ -1732,3 +1732,104 @@ button:focus-visible,
     background: none !important;
   }
 }
+
+
+/* Final approved Feast Sushi visual tokens: black, signature gold and pearl */
+:root {
+  --fs-ink: #11100f;
+  --fs-ink-soft: #211e1a;
+  --fs-accent: #b58a4b;
+  --fs-accent-bright: #e8d9df;
+  --fs-pearl: #e8d9df;
+  --fs-pearl-muted: #d6c8ce;
+  --fs-gold: #b58a4b;
+  --fs-paper: #11100f;
+  --fs-card: #211e1a;
+  --fs-muted: #c9c0c2;
+  --fs-pearl-soft: rgba(232, 217, 223, 0.16);
+}
+
+/* Hero text beneath the title: smaller, lighter and pearl-toned */
+.Poster__descr p {
+  max-width: 540px;
+  color: var(--fs-pearl) !important;
+  font-size: clamp(0.82rem, 1.15vw, 1.02rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.005em;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* Consistent headings and supporting copy across the public pages */
+.menu-toolbar__eyebrow,
+.feast-about .eyebrow,
+.feast-about .section-kicker {
+  color: var(--fs-gold) !important;
+}
+.menu-toolbar__heading h1,
+.feast-about .section-title,
+.feast-reviews .review-title {
+  color: #f7f2ed !important;
+}
+.menu-toolbar__description,
+.menu-toolbar__count,
+.feast-about .muted-copy,
+.feast-about .value-card p,
+.feast-about .step-card p,
+.feast-about .about-band p,
+.feast-reviews .review-intro,
+.feast-reviews .review-note {
+  color: #c9c0c2 !important;
+}
+.feast-about .hero-copy p {
+  color: var(--fs-pearl) !important;
+  font-size: clamp(0.92rem, 1.15vw, 1.04rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+.feast-about h1 span,
+.feast-about .step-icon,
+.feast-about .icon-bubble {
+  color: var(--fs-pearl) !important;
+}
+.feast-about .about-contact a:not(.btn),
+.contact-page .contact-order-phone,
+.contact-page .contact-whatsapp-link,
+.contact-page .contact-method-icon {
+  color: var(--fs-pearl) !important;
+}
+
+/* Consistent gold controls, pearl focus rings and readable keyboard focus */
+button:focus-visible,
+a:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--fs-pearl) !important;
+  outline-offset: 3px;
+}
+.form-control:focus,
+.form-select:focus,
+.menu-search input:focus {
+  border-color: var(--fs-pearl) !important;
+  box-shadow: 0 0 0 0.18rem var(--fs-pearl-soft) !important;
+}
+.site-navbar .navbar-nav .nav-link:hover,
+.site-navbar .navbar-nav .nav-link:focus-visible,
+.footerBotom a:hover,
+.footerBotom__autor a:hover,
+.footerBotom__date a:hover {
+  color: var(--fs-pearl) !important;
+}
+
+/* Keep the dark-and-gold palette consistent on narrow screens */
+@media (max-width: 767.98px) {
+  .Poster__descr p {
+    font-size: clamp(0.78rem, 3.2vw, 0.92rem) !important;
+    line-height: 1.4 !important;
+  }
+  .feast-about .hero-copy p {
+    font-size: 0.94rem !important;
+  }
+}
