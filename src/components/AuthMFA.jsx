@@ -42,11 +42,30 @@ export default function AuthMFA({ onVerified, title = "Двофакторний 
             const { error: removeError } = await supabase.auth.mfa.unenroll({ factorId: pending.id });
             if (removeError) throw removeError;
           }
-          const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({
-            factorType: "totp",
-            friendlyName: "Feast Sushi authenticator",
-          });
-          if (enrollError) throw enrollError;
+          // Supabase requires a unique friendly name for each factor.
+          // A previous/partially-created factor may still reserve the default name.
+          let enrolled;
+          let enrollError;
+          const names = [
+            "Feast Sushi authenticator",
+            `Feast Sushi authenticator ${Date.now()}`,
+            `Feast Sushi 2FA ${Date.now()}`,
+          ];
+          for (const friendlyName of names) {
+            const result = await supabase.auth.mfa.enroll({
+              factorType: "totp",
+              friendlyName,
+            });
+            enrolled = result.data;
+            enrollError = result.error;
+            if (!enrollError) break;
+            if (!/friendly name.*already exists|already exists.*friendly name/i.test(enrollError.message || "")) {
+              throw enrollError;
+            }
+          }
+          if (enrollError) {
+            throw new Error("Уже існує автентифікатор Feast Sushi. Оновіть сторінку або зверніться до адміністратора для перевірки налаштування 2FA.");
+          }
           selectedFactorId = enrolled.id;
           if (active) {
             setQrCode(enrolled.totp?.qr_code || "");
@@ -62,7 +81,10 @@ export default function AuthMFA({ onVerified, title = "Двофакторний 
         setStep(verified ? "challenge" : "enroll");
       } catch (e) {
         if (active) {
-          setError(e.message || "Не вдалося підготувати двофакторну авторизацію.");
+          const message = e.message || "";
+          setError(/friendly name.*already exists|already exists.*friendly name/i.test(message)
+            ? "Автентифікатор Feast Sushi уже зареєстрований. Оновіть сторінку; якщо помилка повториться, адміністратору потрібно перевірити наявні фактори 2FA."
+            : message || "Не вдалося підготувати двофакторну авторизацію.");
           setStep("error");
         }
       }
