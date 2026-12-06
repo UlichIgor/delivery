@@ -1622,15 +1622,21 @@ button:focus-visible,
   transition: filter 0.22s ease !important;
 }
 .footerFirst__content_icons .iconsLink:hover,
-.footerFirst__content_icons .iconsLink:focus-visible {
-  background: #17140f !important;
-  border-color: #a9bcae !important;
-  box-shadow: 0 0 0 2px rgba(169, 188, 174, 0.14) !important;
+.footerFirst__content_icons .iconsLink:focus-visible,
+.footerFirst__content_icons .iconsLink:focus {
+  background: #090806 !important;
+  border-color: #d0aa70 !important;
+  color: #f1c77e !important;
+  box-shadow: 0 0 0 3px rgba(181, 138, 75, 0.18),
+    0 5px 18px rgba(0, 0, 0, 0.42) !important;
+  transform: translateY(-1px) !important;
 }
 .footerFirst__content_icons .iconsLink:hover img,
-.footerFirst__content_icons .iconsLink:focus-visible img {
+.footerFirst__content_icons .iconsLink:focus-visible img,
+.footerFirst__content_icons .iconsLink:focus img {
   filter: grayscale(1) brightness(0) saturate(100%)
-    invert(82%) sepia(10%) saturate(340%) hue-rotate(82deg) brightness(104%) contrast(91%) !important;
+    invert(82%) sepia(30%) saturate(650%) hue-rotate(350deg) brightness(105%) contrast(95%) !important;
+  transform: scale(1.16) !important;
 }
 .site-navbar .Circle__box:hover,
 .site-navbar .Circle__box:focus-visible {
