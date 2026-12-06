@@ -2023,3 +2023,31 @@ textarea:focus-visible {
   animation: none !important;
   transition: none !important;
 }
+
+
+/* Pale purple supporting text on Contacts and closing rows of admin tables. */
+:root {
+  --fs-pale-purple: #d8c6d8;
+}
+
+.contact-page .contact-intro {
+  color: var(--fs-pale-purple) !important;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.012em;
+}
+
+.contact-page .contact-disclaimer {
+  color: var(--fs-pale-purple) !important;
+  opacity: 0.9;
+}
+
+/* Give the final row of each admin data table the same soft purple accent. */
+.admin-orders-card .table tbody tr:last-child > * {
+  color: var(--fs-pale-purple) !important;
+}
+
+.admin-orders-card .table tbody tr:last-child a {
+  color: var(--fs-pale-purple) !important;
+}
