@@ -59,14 +59,14 @@ export default function Contact() {
                 <div className="d-flex gap-3 mb-4">
                   <div className="text-danger fs-4"><FaPhoneAlt /></div>
                   <div><div className="fw-semibold">Телефон для замовлень</div>
-                    <a className="text-decoration-none" href={"tel:" + settings.phone}>{settings.phone}</a>
+                    <a className="text-decoration-none contact-order-phone" href={"tel:" + settings.phone}>{settings.phone}</a>
                     <div className="small text-muted">Зателефонуйте менеджеру</div>
                   </div>
                 </div>
                 <div className="d-flex gap-3 mb-4">
                   <div className="text-success fs-4"><FaWhatsapp /></div>
                   <div><div className="fw-semibold">WhatsApp</div>
-                    <a className="text-decoration-none" href={"https://wa.me/" + managerPhone} target="_blank" rel="noreferrer">Написати менеджеру</a>
+                    <a className="text-decoration-none contact-whatsapp-link" href={"https://wa.me/" + managerPhone} target="_blank" rel="noreferrer">Написати менеджеру</a>
                     <div className="small text-muted">Замовлення та консультації</div>
                   </div>
                 </div>
