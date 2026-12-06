@@ -1698,3 +1698,37 @@ button:focus-visible,
   filter: drop-shadow(0 0 7px rgba(197, 210, 200, 0.3));
   transform: translateY(-1px);
 }
+
+
+/* Hero slides: show the original food photography without a dark overlay. */
+.Poster img.d-block.w-100 {
+  filter: none !important;
+}
+
+.Poster .carousel-item::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.PosterBlock.carousel-caption {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.32) !important;
+}
+
+.Poster__title h2,
+.Poster__title h3,
+.Poster__descr p {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42) !important;
+}
+
+@media (max-width: 767.98px) {
+  .Poster img.d-block.w-100 {
+    filter: none !important;
+  }
+
+  .Poster .carousel-item::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+  }
+}
