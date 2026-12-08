@@ -4,7 +4,7 @@ const buttonStyle = {
   position: "fixed",
   right: "18px",
   bottom: "22px",
-  zIndex: 10000,
+  zIndex: 1035,
   border: "0",
   borderRadius: "999px",
   padding: "13px 19px",
@@ -87,7 +87,7 @@ export default function InstallAppButton() {
 
   return (
     <>
-      <button type="button" style={buttonStyle} onClick={install} aria-label="Встановити Feast Sushi">
+      <button type="button" className="install-app-button" style={buttonStyle} onClick={install} aria-label="Встановити Feast Sushi">
         ⬇ Встановити застосунок
       </button>
       {helpOpen && (
