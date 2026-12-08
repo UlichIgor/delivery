@@ -68,6 +68,8 @@
 
 .Shop__body {
   position: fixed;
+  z-index: 1045;
+  pointer-events: auto;
   top: 88px;
   right: 16px;
   left: auto;
@@ -496,4 +498,20 @@ button.lightBtn {
 
 .checkout-modal .btn-dark:hover:not(:disabled) {
   background: #ff9820;
+}
+
+
+/* Mobile checkout: keep the primary action above fixed app navigation. */
+.Shop__body {
+  z-index: 1045;
+  pointer-events: auto;
+}
+
+.ResultPanel .lightBtn {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  touch-action: manipulation;
 }
