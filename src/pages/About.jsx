@@ -49,7 +49,7 @@ export default function About() {
         .feast-about { color: #f7f4ef; background: #111; overflow: hidden; }
         .feast-about .about-hero { position: relative; min-height: clamp(480px, 58vw, 700px); display: flex; align-items: center; overflow: hidden; background: #080808; }
         .feast-about .about-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-        .feast-about .about-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,8,.26), rgba(8,8,8,.19), rgba(8,8,8,.13)); }
+        .feast-about .about-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,8,.82) 0%, rgba(8,8,8,.58) 48%, rgba(8,8,8,.22) 100%); }
         .feast-about .hero-copy { max-width: 720px; padding: 76px 0; animation: feast-rise .8s ease both; }
         .feast-about .eyebrow { color: #d9a441; letter-spacing: .22em; text-transform: uppercase; font-size: .78rem; font-weight: 700; }
         .feast-about h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.02; font-weight: 800; margin: 18px 0; }
@@ -93,18 +93,12 @@ export default function About() {
 `}</style>
 
       <section className="about-hero">
-        <video
+        <img
           className="about-hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="https://images.pexels.com/videos/37279188/pexels-photo-37279188.jpeg?auto=compress&dpr=1&h=750&w=1260"
+          src={aboutImage}
+          alt=""
           aria-hidden="true"
-        >
-          <source src="https://www.pexels.com/download/video/37279188/" type="video/mp4" />
-        </video>
+        />
         <div className="about-hero-shade" aria-hidden="true" />
         <Container className="position-relative">
           <div className="hero-copy">
