@@ -2051,3 +2051,19 @@ textarea:focus-visible {
 .admin-orders-card .table tbody tr:last-child a {
   color: var(--fs-pale-purple) !important;
 }
+
+
+/* Keep the install shortcut clear of the mobile tab bar and checkout panel. */
+.install-app-button {
+  z-index: 1035 !important;
+}
+
+@media (max-width: 767.98px) {
+  .install-app-button {
+    bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .Shop__body {
+    z-index: 1045 !important;
+  }
+}
