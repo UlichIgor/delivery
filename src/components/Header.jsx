@@ -65,13 +65,38 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
     setCartClosing(false);
   };
 
+  const openCheckout = () => {
+    if (!orders.length) return;
+    setCartClosing(false);
+    setCheckoutError("");
+    setCheckoutOpen(true);
+  };
+
   const submitCheckout = async (event) => {
     event.preventDefault();
+    if (checkoutSaving) return;
     setCheckoutError("");
+
+    if (!orders.length) {
+      setCheckoutError("Кошик порожній. Додайте страви перед оформленням.");
+      return;
+    }
+
+    if (!customer.name.trim() || !customer.phone.trim() || !customer.address.trim()) {
+      setCheckoutError("Заповніть ім’я, телефон та адресу доставки.");
+      return;
+    }
+
     setCheckoutSaving(true);
     try {
-      if (!isSupabaseConfigured) throw new Error("База даних ще не підключена. Налаштуйте Supabase, щоб оформлювати замовлення на сайті.");
-      const orderId = await createOrder({ ...customer, items: orders });
+      if (!isSupabaseConfigured) throw new Error("Не вдалося підключити базу замовлень. Оновіть сторінку та спробуйте ще раз.");
+      const orderId = await createOrder({
+        name: customer.name.trim(),
+        phone: customer.phone.trim(),
+        address: customer.address.trim(),
+        notes: customer.notes.trim(),
+        items: orders,
+      });
       setOrderCreated(orderId);
       setCheckoutOpen(false);
       setCartOpen(false);
@@ -94,11 +119,9 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
       <Button
         className="lightBtn"
         variant="dark"
-        disabled={orders.length === 0 || checkoutSaving || cartClosing}
-        onClick={() => {
-          setCheckoutError("");
-          setCheckoutOpen(true);
-        }}
+        type="button"
+        disabled={orders.length === 0 || checkoutSaving}
+        onClick={openCheckout}
       >
         Оформити замовлення
       </Button>
@@ -229,7 +252,7 @@ function Header({ orders, onDelete, onChangeAmount, onClear }) {
             </Form.Group>
             {minimumOrder > 0 && result < minimumOrder && <div className="alert alert-warning" role="status">Мінімальна сума страв для замовлення — {formatPrice(minimumOrder)}.</div>}
             {checkoutError && <div className="alert alert-danger" role="alert">{checkoutError}</div>}
-            <Button type="submit" variant="dark" disabled={checkoutSaving || !isSupabaseConfigured || result < minimumOrder}>{checkoutSaving ? "Зберігаємо..." : "Підтвердити замовлення"}</Button>
+            <Button type="submit" variant="dark" disabled={checkoutSaving || orders.length === 0 || result < minimumOrder}>{checkoutSaving ? "Зберігаємо..." : "Підтвердити замовлення"}</Button>
             {!isSupabaseConfigured && <p className="text-muted small mt-2 mb-0">Потрібно додати ключі Supabase та виконати SQL-скрипт налаштування бази.</p>}
           </Form>
         </Modal.Body>
