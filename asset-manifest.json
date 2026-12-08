@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/delivery/static/css/main.c0348163.css",
+    "main.js": "/delivery/static/js/main.aaa7c191.js",
+    "static/media/uboutfon-images.png": "/delivery/static/media/uboutfon-images.035178da2a1820cd176c.png",
+    "index.html": "/delivery/index.html",
+    "main.c0348163.css.map": "/delivery/static/css/main.c0348163.css.map",
+    "main.aaa7c191.js.map": "/delivery/static/js/main.aaa7c191.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c0348163.css",
+    "static/js/main.aaa7c191.js"
+  ]
+}
