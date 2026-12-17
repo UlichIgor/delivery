@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="title">
+<title id="title">Feast Sushi Delivery scooter and location mark</title>
+<defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffad32"/><stop offset="1" stop-color="#f36b08"/></linearGradient></defs>
+<path d="M22 125c42-17 105-19 184-1" fill="none" stroke="url(#o)" stroke-width="8" stroke-linecap="round"/>
+<path d="M169 17c-19 0-34 15-34 34 0 26 34 62 34 62s34-36 34-62c0-19-15-34-34-34Zm0 47a13 13 0 1 1 0-26 13 13 0 0 1 0 26Z" fill="url(#o)"/>
+<path d="M36 90h28l13-23h36l15 17 19 4-8 13H52l-8 12H28l8-23Z" fill="#101d31"/>
+<path d="M84 65c5-13 17-21 29-18 7 2 12 8 14 15l-12 4-7-6-12 6-6 12H74l10-13Z" fill="#101d31"/>
+<path d="M103 52c-2-11 4-19 13-19 8 0 13 7 12 15l-7 9-14-2Z" fill="url(#o)"/>
+<path d="M101 80h24l15 14-6 9h-26l-12-10Z" fill="#f7f8fa"/>
+<path d="M89 84 77 103l-14 1-8-8 11-12Z" fill="#101d31"/>
+<circle cx="66" cy="112" r="15" fill="#101d31"/><circle cx="66" cy="112" r="7" fill="#f5f6f8"/>
+<circle cx="134" cy="112" r="15" fill="#101d31"/><circle cx="134" cy="112" r="7" fill="#f5f6f8"/>
+<path d="M24 69h28M14 82h29M7 95h24" stroke="#f58212" stroke-width="7" stroke-linecap="round"/>
+</svg>
